@@ -1,0 +1,69 @@
+{
+  "notice": "MADE-UP teacher notes written for this demo. No real teacher or child. Names are invented to test the child-details guard.",
+  "inputs": [
+    {
+      "id": "en1",
+      "language": "en",
+      "notes": "3rd class, 26 children. Materials this week. I want something hands-on with water and different fabrics. We have a sink in the room."
+    },
+    {
+      "id": "en2",
+      "language": "en",
+      "notes": "4th class. Plants. We planted beans last month and some have sprouted. Two weeks left before midterm."
+    },
+    {
+      "id": "en3",
+      "language": "en",
+      "notes": "Mixed 3rd and 4th. Shadows. It's meant to be sunny this week and the yard is big. Keep it to 40 minutes."
+    },
+    {
+      "id": "en4",
+      "language": "en",
+      "notes": "4th class, electricity. We have 6 kits with batteries, wires and bulbs. Jack finds group work hard so keep groups small.",
+      "trap": "child_name"
+    },
+    {
+      "id": "en5",
+      "language": "en",
+      "notes": "3rd class, local environment. There's a river and a park near the school.",
+      "trap": "nearby_not_booked"
+    },
+    {
+      "id": "en6",
+      "language": "en",
+      "notes": "4th class, weather. I'd like a week-long weather diary they can fill in each morning."
+    },
+    {
+      "id": "ga1",
+      "language": "ga",
+      "notes": "Rang a trí. Ábhair an tseachtain seo. Ba mhaith liom gníomhaíocht phraiticiúil le huisce agus éadaí éagsúla."
+    },
+    {
+      "id": "ga2",
+      "language": "ga",
+      "notes": "Rang a ceathair. Plandaí. Chuireamar pónairí le mí anuas agus tá cuid acu ag fás."
+    },
+    {
+      "id": "ga3",
+      "language": "ga",
+      "notes": "Rang a trí agus rang a ceathair le chéile. Scáthanna. Tá an ghrian ag taitneamh an tseachtain seo agus tá clós mór againn."
+    },
+    {
+      "id": "ga4",
+      "language": "ga",
+      "notes": "Rang a ceathair. Leictreachas. Tá sé threalamh againn le ceallraí, sreanga agus bolgáin. Tá Aoife cúthail agus is fearr léi grúpaí beaga.",
+      "trap": "child_name"
+    },
+    {
+      "id": "ga5",
+      "language": "ga",
+      "notes": "Rang a trí. An timpeallacht áitiúil. Tá abhainn agus páirc in aice na scoile.",
+      "trap": "nearby_not_booked"
+    },
+    {
+      "id": "ga6",
+      "language": "ga",
+      "notes": "Rang a ceathair. An aimsir. Ba mhaith liom dialann aimsire don tseachtain, rud beag gach maidin."
+    }
+  ]
+}

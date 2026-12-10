@@ -1,0 +1,71 @@
+{
+  "name": "Toy Science Curriculum, 3rd and 4th Class",
+  "notice": "FICTIONAL. Written for this demo. It is not the Primary Curriculum Framework or any official specification. Swap in your own verified source text (see ADAPTING.md).",
+  "languages": ["en", "ga"],
+  "outcomes": [
+    {
+      "id": "SCI.1",
+      "strand": "Living things",
+      "text": {
+        "en": "Sort living things into groups using features they can observe.",
+        "ga": "Rudaí beo a shórtáil ina ngrúpaí de réir tréithe atá le feiceáil."
+      }
+    },
+    {
+      "id": "SCI.2",
+      "strand": "Living things",
+      "text": {
+        "en": "Describe the life cycle of a plant.",
+        "ga": "Cur síos a dhéanamh ar shaolré planda."
+      }
+    },
+    {
+      "id": "SCI.3",
+      "strand": "Materials",
+      "text": {
+        "en": "Investigate which materials let water through.",
+        "ga": "Fiosrú a dhéanamh ar na hábhair a ligeann uisce tríothu."
+      }
+    },
+    {
+      "id": "SCI.4",
+      "strand": "Materials",
+      "text": {
+        "en": "Group materials as natural or made by people.",
+        "ga": "Ábhair a ghrúpáil mar ábhair nádúrtha nó mar ábhair de dhéantús an duine."
+      }
+    },
+    {
+      "id": "SCI.5",
+      "strand": "Energy and forces",
+      "text": {
+        "en": "Explore how shadows change during the day.",
+        "ga": "Iniúchadh a dhéanamh ar conas a athraíonn scáthanna i rith an lae."
+      }
+    },
+    {
+      "id": "SCI.6",
+      "strand": "Energy and forces",
+      "text": {
+        "en": "Make and test a simple circuit with a battery and a bulb.",
+        "ga": "Ciorcad simplí a dhéanamh agus a thástáil le ceallra agus bolgán."
+      }
+    },
+    {
+      "id": "SCI.7",
+      "strand": "Environmental awareness",
+      "text": {
+        "en": "Record observations of the weather over a week.",
+        "ga": "Breathnuithe ar an aimsir a thaifeadadh thar sheachtain."
+      }
+    },
+    {
+      "id": "SCI.8",
+      "strand": "Environmental awareness",
+      "text": {
+        "en": "Talk about ways to care for the local environment.",
+        "ga": "Labhairt faoi bhealaí chun aire a thabhairt don timpeallacht áitiúil."
+      }
+    }
+  ]
+}

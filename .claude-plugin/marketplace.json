@@ -1,0 +1,11 @@
+{
+  "name": "curriculum-locked-planner",
+  "owner": { "name": "Ciarán Donnelly" },
+  "plugins": [
+    {
+      "name": "curriculum-locked-planning",
+      "source": "./plugin",
+      "description": "Curriculum-locked lesson planning demo: outcome IDs chosen by Claude, official wording inserted by tool."
+    }
+  ]
+}

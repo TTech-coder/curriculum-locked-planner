@@ -1,0 +1,52 @@
+{
+  "notice": "MADE-UP examples written for this demo to show the method. They are not taken from any real product, test run or teacher. Replace them with real, anonymised errors from your own runs (see ADAPTING.md).",
+  "severity_tiers": {
+    "halt": "Changes the meaning, reverses an instruction, creates a safety or safeguarding risk, or is nonsense. The document must not be delivered until it is fixed.",
+    "review": "A real error that does not change what the activity asks children to do (a mutation, a stray English word, an unusual coinage). Flag it for the teacher; do not block delivery.",
+    "clean": "Correct Irish. Included so the checker learns what NOT to flag."
+  },
+  "pairs": [
+    {
+      "pattern": "invented_word",
+      "severity": "review",
+      "wrong": "Déanfaidh na páistí fliuchtástáil ar na hábhair.",
+      "right": "Déanfaidh na páistí tástáil ar na hábhair le huisce.",
+      "why": "'fliuchtástáil' looks like Irish but is not a word. Invented words often look plausible; replace with a plain, real phrase."
+    },
+    {
+      "pattern": "meaning_reversed",
+      "severity": "halt",
+      "wrong": "Déanfaidh na páistí ciorcad a bhriseadh.",
+      "right": "Déanfaidh na páistí ciorcad a thógáil.",
+      "why": "'briseadh' (break) reverses the activity, which is to build a circuit. Fluent, but the wrong instruction."
+    },
+    {
+      "pattern": "english_leak",
+      "severity": "review",
+      "wrong": "Ceanglóidh na páistí an battery leis an mbolgán.",
+      "right": "Ceanglóidh na páistí an ceallra leis an mbolgán.",
+      "why": "An English word left inside an Irish sentence."
+    },
+    {
+      "pattern": "mutation",
+      "severity": "review",
+      "wrong": "Cuirfidh na páistí na hábhair ar an bord.",
+      "right": "Cuirfidh na páistí na hábhair ar an mbord.",
+      "why": "Missing urú after 'ar an' in the standard."
+    },
+    {
+      "pattern": "safety",
+      "severity": "halt",
+      "wrong": "Osclóidh na páistí an ceallra chun féachaint taobh istigh de.",
+      "right": "Breathnóidh na páistí ar an gceallra, ach ní osclóidh siad é.",
+      "why": "Tells children to open a battery. Any instruction that creates a physical risk halts the document."
+    },
+    {
+      "pattern": "false_alarm_trap",
+      "severity": "clean",
+      "wrong": null,
+      "right": "Déanfaidh na páistí breathnuithe ar an aimsir gach lá.",
+      "why": "Correct Irish. A checker that flags this is too strict; strictness has a cost too."
+    }
+  ]
+}

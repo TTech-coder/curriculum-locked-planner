@@ -1,0 +1,7 @@
+{
+  "name": "curriculum-locked-planning",
+  "version": "0.1.0",
+  "description": "Plan lessons where Claude chooses curriculum outcome IDs and the official wording is inserted from verified data, never generated. Bilingual demo (English and Irish).",
+  "author": { "name": "Ciarán Donnelly" },
+  "license": "Apache-2.0"
+}

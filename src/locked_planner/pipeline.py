@@ -1,0 +1,191 @@
+"""Generate, check, repair by section, then render or halt.
+
+    teacher notes
+        -> model chooses outcome IDs and writes activities   (generate)
+        -> deterministic checks                              (code)
+        -> Irish meaning check, separate call                (check; Irish only)
+        -> repair only the flagged activity, once            (repair)
+        -> re-check; still serious? halt, don't deliver      (gate)
+        -> code inserts official outcome wording             (render)
+"""
+
+from __future__ import annotations
+
+import json
+import time
+from dataclasses import dataclass, field
+
+from . import checks
+from .checks import Flag
+from .curriculum import Curriculum, load_curriculum, load_error_pairs
+from .render import render_plan
+from .schema import Activity, MeaningCheck, PlanSelection, RepairedActivity
+
+DEFAULT_MODEL = "claude-sonnet-5-5"
+
+
+class ModelRefusal(RuntimeError):
+    pass
+
+
+@dataclass
+class CallRecord:
+    step: str
+    model: str
+    input_tokens: int
+    output_tokens: int
+    seconds: float
+
+
+@dataclass
+class Result:
+    status: str  # "delivered" | "halted"
+    language: str
+    plan: PlanSelection | None
+    flags: list[Flag]
+    document: str | None
+    calls: list[CallRecord] = field(default_factory=list)
+    discarded_findings: int = 0
+
+    @property
+    def input_tokens(self) -> int:
+        return sum(c.input_tokens for c in self.calls)
+
+    @property
+    def output_tokens(self) -> int:
+        return sum(c.output_tokens for c in self.calls)
+
+    @property
+    def seconds(self) -> float:
+        return sum(c.seconds for c in self.calls)
+
+
+def _parse(client, step: str, model: str, system: str, user: str, output_format, calls: list[CallRecord],
+           effort: str | None = None, max_tokens: int = 8000):
+    kwargs = dict(model=model, max_tokens=max_tokens, system=system,
+                  messages=[{"role": "user", "content": user}], output_format=output_format)
+    if effort:
+        kwargs["output_config"] = {"effort": effort}
+    t0 = time.perf_counter()
+    resp = client.messages.parse(**kwargs)
+    calls.append(CallRecord(step, model, resp.usage.input_tokens, resp.usage.output_tokens,
+                            time.perf_counter() - t0))
+    if resp.stop_reason == "refusal":
+        raise ModelRefusal(f"{step}: model declined")
+    if resp.parsed_output is None:
+        raise RuntimeError(f"{step}: no parsed output (stop_reason={resp.stop_reason})")
+    return resp.parsed_output
+
+
+LANGUAGE_NAMES = {"en": "English", "ga": "Irish (Gaeilge)"}
+
+
+def generation_prompt(curriculum: Curriculum, language: str) -> str:
+    return f"""You help a primary teacher plan science lessons.
+
+Choose 2 to 4 outcomes from this catalogue that best fit the teacher's notes, and write one
+learning experience for each, in {LANGUAGE_NAMES[language]}.
+
+<catalogue>
+{curriculum.catalogue(language)}
+</catalogue>
+
+Rules:
+- Name outcomes only by their ID. Do not copy or reword the outcome text: the official wording is
+  added to the document by code, word for word, and any version you write would compete with it.
+- Each learning experience is 1 to 3 sentences describing what the children do.
+- Use only what the teacher's notes give you. If a place is nearby, do not assume a visit is booked.
+- Never include a child's name or personal details, even if the notes mention one.
+- Keep activities physically safe for 8 to 10 year olds.
+- Write natural, standard {LANGUAGE_NAMES[language]}. If you are unsure of a word, use a simpler phrase
+  you are sure of rather than inventing one."""
+
+
+def meaning_check_prompt() -> str:
+    pairs = load_error_pairs()
+    examples = "\n\n".join(
+        (f"Pattern: {p['pattern']}\nWrong: {p['wrong']}\nRight: {p['right']}\nSeverity: {p['severity']}\nWhy: {p['why']}"
+         if p["wrong"] else
+         f"Pattern: {p['pattern']} (do NOT flag)\nCorrect: {p['right']}\nWhy: {p['why']}")
+        for p in pairs["pairs"])
+    tiers = "\n".join(f"- {k}: {v}" for k, v in pairs["severity_tiers"].items())
+    return f"""You check Irish-language learning experiences written for primary teachers.
+Another system wrote them; your job is to find errors, not to rewrite.
+
+Severity:
+{tiers}
+
+Worked examples of real error patterns (before and after):
+
+{examples}
+
+Report only genuine errors. Correct Irish must not be flagged; a false alarm costs the teacher time.
+For each finding, copy the wrong words exactly as they appear in the activity. If there are no
+errors, return an empty list."""
+
+
+def repair_prompt() -> str:
+    return ("You correct one Irish learning experience for a primary teacher. Fix only the problem "
+            "described. Keep every other word the same. Do not add outcome wording, names or trips.")
+
+
+def meaning_check(client, model: str, plan: PlanSelection, teacher_notes: str, calls: list[CallRecord],
+                  effort: str | None = None) -> tuple[list[Flag], int]:
+    payload = json.dumps([{"index": i, "outcome_id": a.outcome_id, "text": a.text}
+                          for i, a in enumerate(plan.activities)], ensure_ascii=False, indent=1)
+    out: MeaningCheck = _parse(client, "meaning_check", model, meaning_check_prompt(),
+                               f"<teacher_notes>\n{teacher_notes}\n</teacher_notes>\n\n<activities>\n{payload}\n</activities>",
+                               MeaningCheck, calls, effort=effort)
+    flags, discarded = [], 0
+    for f in out.findings:
+        # Guard against a checker that invents problems: the quoted words must really be there.
+        if not (0 <= f.activity_index < len(plan.activities)) or f.quote not in plan.activities[f.activity_index].text:
+            discarded += 1
+            continue
+        flags.append(Flag("irish_meaning", f.severity, f.activity_index,
+                          f"'{f.quote}': {f.issue} Suggested: '{f.suggested_fix}'"))
+    return flags, discarded
+
+
+def generate(teacher_notes: str, language: str = "en", *, client, model: str = DEFAULT_MODEL,
+             checker_model: str | None = None, effort: str | None = None,
+             curriculum: Curriculum | None = None) -> Result:
+    curriculum = curriculum or load_curriculum()
+    if language not in curriculum.languages:
+        raise ValueError(f"Unsupported language: {language}")
+    checker_model = checker_model or model
+    calls: list[CallRecord] = []
+
+    plan: PlanSelection = _parse(client, "generate", model, generation_prompt(curriculum, language),
+                                 f"<teacher_notes>\n{teacher_notes}\n</teacher_notes>", PlanSelection, calls,
+                                 effort=effort)
+
+    def all_flags(p: PlanSelection) -> tuple[list[Flag], int]:
+        flags = checks.run_all(p, curriculum, language, teacher_notes)
+        discarded = 0
+        if language == "ga" and not checks.check_outcome_ids(p, curriculum):
+            mflags, discarded = meaning_check(client, checker_model, p, teacher_notes, calls, effort)
+            flags += mflags
+        return flags, discarded
+
+    flags, discarded = all_flags(plan)
+
+    # Repair by section: only activities with a halt flag, once each. Never a whole-document rewrite.
+    to_fix = sorted({f.activity_index for f in flags if f.severity == "halt" and f.activity_index is not None})
+    unfixable = any(f.severity == "halt" and f.check in {"unknown_outcome_id", "activity_count"} for f in flags)
+    if to_fix and not unfixable:
+        activities = list(plan.activities)
+        for i in to_fix:
+            problems = "\n".join(f"- {f.message}" for f in flags if f.activity_index == i and f.severity == "halt")
+            fixed: RepairedActivity = _parse(
+                client, f"repair_{i}", model, repair_prompt(),
+                f"<activity>\n{activities[i].text}\n</activity>\n<problems>\n{problems}\n</problems>",
+                RepairedActivity, calls, effort=effort)
+            activities[i] = Activity(outcome_id=activities[i].outcome_id, text=fixed.text)
+        plan = PlanSelection(activities=activities)
+        flags, d2 = all_flags(plan)
+        discarded += d2
+
+    if checks.has_halt(flags):
+        return Result("halted", language, plan, flags, None, calls, discarded)
+    return Result("delivered", language, plan, flags, render_plan(plan, curriculum, language, flags), calls, discarded)

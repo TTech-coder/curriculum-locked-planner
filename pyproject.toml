@@ -1,0 +1,23 @@
+[project]
+name = "locked-planner"
+version = "0.1.0"
+description = "Curriculum-locked generation demo: the model chooses outcome IDs, code inserts the official wording."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+dependencies = ["anthropic>=2", "pydantic>=2"]
+
+[project.optional-dependencies]
+mcp = ["mcp>=2"]
+dev = ["pytest>=8", "mcp>=2"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
