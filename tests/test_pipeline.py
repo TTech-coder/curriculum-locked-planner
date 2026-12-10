@@ -4,7 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from locked_planner import Activity, PlanSelection, UnknownOutcomeError, generate, load_curriculum, render_plan
+from locked_planner import (Activity, PlanSelection, UnknownOutcomeError, generate, load_curriculum, render_plan,
+                            verify_document)
 from locked_planner import checks
 from locked_planner.curriculum import load_error_pairs
 from locked_planner.fake import FakeClient
@@ -44,7 +45,7 @@ def test_unknown_outcome_id_raises_on_lookup_and_halts_in_checks():
     with pytest.raises(UnknownOutcomeError):
         CUR.official_text("SCI.99", "en")
     flags = checks.check_outcome_ids(plan(("SCI.99", "x"), ("SCI.1", "y")), CUR)
-    assert any(f.check == "unknown_outcome_id" and f.severity == "halt" for f in flags)
+    assert any(f.check == "unknown_outcome_id" and f.severity == "gate" for f in flags)
 
 
 def test_restated_outcome_is_flagged_for_review():
@@ -72,14 +73,14 @@ def test_nearby_does_not_mean_booked():
     ("Jack finds group work hard.", "Groups of two, with Jack working with the teacher."),
     ("Tá Aoife cúthail.", "Oibreoidh Aoife le cara."),
 ])
-def test_child_name_from_notes_halts(notes, text):
+def test_child_name_from_notes_is_a_gate(notes, text):
     flags = checks.check_no_child_details(plan(("SCI.6", text)), notes)
-    assert flags and flags[0].severity == "halt"
+    assert flags and flags[0].severity == "gate"
 
 
 def test_english_leak_in_irish():
     bad = plan(("SCI.6", "The children will connect the battery to the bulb."))
-    assert checks.check_english_leak(bad, "ga")[0].severity == "halt"
+    assert checks.check_english_leak(bad, "ga")[0].severity == "gate"
     ok = plan(("SCI.6", "Ceanglóidh na páistí an ceallra leis an mbolgán."))
     assert checks.check_english_leak(ok, "ga") == []
     assert checks.check_english_leak(bad, "en") == []
@@ -111,18 +112,18 @@ def test_checker_findings_must_quote_real_words():
     fc = FakeClient({
         "PlanSelection": plan(("SCI.6", "Ceanglóidh na páistí an ceallra leis an mbolgán.")),
         "MeaningCheck": MeaningCheck(findings=[Finding(activity_index=0, quote="focal nach bhfuil ann",
-                                                       issue="x", severity="halt", suggested_fix="y")]),
+                                                       issue="x", severity="repair", suggested_fix="y")]),
     })
     r = generate("notes", "ga", client=fc)
     assert r.status == "delivered" and r.discarded_findings == 1
 
 
-def test_halt_is_repaired_by_section_then_delivered():
+def test_serious_finding_is_repaired_by_section_then_delivered():
     bad = "Déanfaidh na páistí ciorcad a bhriseadh."
     good = "Déanfaidh na páistí ciorcad a thógáil."
     untouched = "Breathnóidh na páistí ar scáthanna sa chlós."
     finding = Finding(activity_index=0, quote="a bhriseadh", issue="Reverses the activity.",
-                      severity="halt", suggested_fix="a thógáil")
+                      severity="repair", suggested_fix="a thógáil")
     fc = FakeClient({
         "PlanSelection": plan(("SCI.6", bad), ("SCI.5", untouched)),
         "MeaningCheck": [MeaningCheck(findings=[finding]), MeaningCheck(findings=[])],
@@ -136,15 +137,39 @@ def test_halt_is_repaired_by_section_then_delivered():
     assert len(repair_calls) == 1 and untouched not in repair_calls[0]["messages"][0]["content"]
 
 
-def test_still_serious_after_one_repair_halts_and_delivers_nothing():
-    finding = Finding(activity_index=0, quote="a bhriseadh", issue="Reverses.", severity="halt", suggested_fix="a thógáil")
+def test_model_finding_that_survives_repair_ships_and_goes_to_owner():
+    # Production policy: a checker's opinion never blocks a teacher on its own.
+    finding = Finding(activity_index=0, quote="a bhriseadh", issue="Reverses.", severity="repair", suggested_fix="a thógáil")
     fc = FakeClient({
         "PlanSelection": plan(("SCI.6", "Déanfaidh na páistí ciorcad a bhriseadh.")),
         "MeaningCheck": MeaningCheck(findings=[finding]),
         "RepairedActivity": RepairedActivity(text="Déanfaidh na páistí ciorcad a bhriseadh."),
     })
     r = generate("notes", "ga", client=fc)
+    assert r.status == "delivered"
+    assert any(f.check == "irish_meaning" for f in r.flags)          # the owner sees it
+    assert "a bhriseadh" not in r.document.split("---")[-1]         # no diagnostics in the footer
+    assert "Reverses" not in r.document                              # the teacher's document has no flags
+
+
+def test_gate_fault_that_survives_repair_halts():
+    # A fault code can prove (here a child's name) never ships.
+    fc = FakeClient({
+        "PlanSelection": plan(("SCI.6", "Oibreoidh Aoife le cara.")),
+        "MeaningCheck": MeaningCheck(findings=[]),
+        "RepairedActivity": RepairedActivity(text="Oibreoidh Aoife le cara."),
+    })
+    r = generate("Tá Aoife cúthail.", "ga", client=fc)
     assert r.status == "halted" and r.document is None
+
+
+def test_gate_fault_fixed_by_repair_is_delivered():
+    fc = FakeClient({
+        "PlanSelection": plan(("SCI.6", "Jack works with the teacher.")),
+        "RepairedActivity": RepairedActivity(text="Children work in pairs with a teacher nearby."),
+    })
+    r = generate("Jack finds group work hard.", "en", client=fc)
+    assert r.status == "delivered" and "Jack" not in r.document
 
 
 def test_unknown_id_halts_without_repair():
@@ -154,10 +179,58 @@ def test_unknown_id_halts_without_repair():
     assert all(c["output_format"].__name__ == "PlanSelection" for c in fc.calls)
 
 
-def test_review_flags_are_shown_to_the_teacher():
+def test_flags_go_to_the_owner_not_the_teacher():
     fc = FakeClient({"PlanSelection": plan(("SCI.8", "We will visit the river to look for litter."))})
     r = generate("There's a river near the school.", "en", client=fc)
-    assert r.status == "delivered" and "Check before use" in r.document
+    assert r.status == "delivered"
+    assert [f.check for f in r.flags] == ["invented_booking"]
+    assert "trip" not in r.document.lower()
+
+
+# --- No link is better than a wrong link --------------------------------------------------------
+
+def test_activity_with_no_fitting_outcome_is_delivered_without_a_quotation():
+    fc = FakeClient({"PlanSelection": plan((None, "Children build a model longship from card."))})
+    r = generate("4th class, the Vikings.", "en", client=fc)
+    assert r.status == "delivered"
+    assert "No outcome in this curriculum fits these notes" in r.document
+    assert not any(CUR.official_text(oid, "en") in r.document for oid in CUR.ids)
+
+
+def test_mixed_linked_and_unlinked_activities():
+    doc = render_plan(plan(("SCI.6", "Light a bulb."), (None, "Draw a longship.")), CUR, "en")
+    assert CUR.official_text("SCI.6", "en") in doc and "(no curriculum link) Draw a longship." in doc
+
+
+# --- False alarms the guards must not raise ------------------------------------------------------
+
+def test_irish_copula_is_not_english():
+    p = plan(("SCI.5", "Is féidir leis na páistí a scáthanna a tharraingt le cailc."))
+    assert checks.check_english_leak(p, "ga") == []
+
+
+def test_going_out_to_the_yard_is_not_a_trip():
+    p = plan(("SCI.5", "Rachaidh na páistí amach sa chlós chun a scáthanna a thomhas."))
+    assert checks.check_no_invented_bookings(p, "Tá clós mór againn.") == []
+
+
+def test_activity_count_message_matches_the_rule():
+    flags = checks.check_outcome_ids(PlanSelection(activities=[Activity(outcome_id="SCI.1", text="x")] * 5), CUR)
+    assert any(f.check == "activity_count" and "expected 1 to 4" in f.message for f in flags)
+
+
+# --- The document is re-read with the wording check --------------------------------------------
+
+def test_rendered_document_passes_its_own_wording_check():
+    for lang in ("en", "ga"):
+        doc = render_plan(plan(*[(oid, "x") for oid in CUR.ids[:4]]), CUR, lang)
+        assert verify_document(doc, CUR, lang) == []
+
+
+def test_verify_document_catches_a_tampered_outcome():
+    doc = render_plan(plan(("SCI.3", "x")), CUR, "en")
+    bad = doc.replace("let water through", "let water pass")
+    assert verify_document(bad, CUR, "en")
 
 
 # --- Data and plugin consistency ---------------------------------------------------------------
@@ -175,7 +248,7 @@ def test_error_pairs_match_skill_reference():
         assert p["right"] in ref and p["pattern"] in ref
         if p["wrong"]:
             assert p["wrong"] in ref
-    assert {p["severity"] for p in pairs} == {"halt", "review", "clean"}
+    assert {p["severity"] for p in pairs} == {"repair", "flag", "clean"}
 
 
 def test_plugin_manifests_are_valid_json_and_point_at_the_server():

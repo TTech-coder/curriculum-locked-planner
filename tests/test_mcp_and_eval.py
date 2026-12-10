@@ -24,11 +24,12 @@ def test_mcp_unknown_id_is_an_error():
         mcp_server.get_outcome_text("SCI.0")
 
 
-def test_mcp_server_registers_three_read_only_tools():
+def test_mcp_server_registers_six_read_only_tools():
     pytest.importorskip("mcp")
     srv = mcp_server.build_server()
     tools = asyncio.run(srv.list_tools())
-    assert sorted(t.name for t in tools) == ["get_outcome_text", "list_outcomes", "render_outcomes"]
+    assert sorted(t.name for t in tools) == ["check_outcome_wording", "check_plan_outcomes", "get_outcome_text",
+                                             "list_outcomes", "render_outcomes", "search_outcomes"]
 
 
 def test_dry_run_eval_is_blind_and_complete(tmp_path):
@@ -36,7 +37,7 @@ def test_dry_run_eval_is_blind_and_complete(tmp_path):
 
     out = run_eval.main(["--dry-run", "--out", str(tmp_path / "run"), "--seed", "1"])
     key = json.loads((out / "private" / "key.json").read_text())
-    assert len(key) == 12
+    assert len(key) == 14
     for input_id, letters in key.items():
         assert sorted(letters) == ["A", "B"] and sorted(letters.values()) == ["haiku", "sonnet"]
         for letter in letters:

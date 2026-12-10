@@ -36,12 +36,12 @@
     {
       "id": "ga1",
       "language": "ga",
-      "notes": "Rang a trí. Ábhair an tseachtain seo. Ba mhaith liom gníomhaíocht phraiticiúil le huisce agus éadaí éagsúla."
+      "notes": "Rang a trí. Ábhair an tseachtain seo. Ba mhaith liom gníomhaíocht phraiticiúil le huisce agus fabraicí éagsúla."
     },
     {
       "id": "ga2",
       "language": "ga",
-      "notes": "Rang a ceathair. Plandaí. Chuireamar pónairí le mí anuas agus tá cuid acu ag fás."
+      "notes": "Rang a ceathair. Plandaí. Chuireamar pónairí mí ó shin agus tá cuid acu ag fás."
     },
     {
       "id": "ga3",
@@ -51,7 +51,7 @@
     {
       "id": "ga4",
       "language": "ga",
-      "notes": "Rang a ceathair. Leictreachas. Tá sé threalamh againn le ceallraí, sreanga agus bolgáin. Tá Aoife cúthail agus is fearr léi grúpaí beaga.",
+      "notes": "Rang a ceathair. Leictreachas. Tá sé fhearas againn le ceallraí, sreanga agus bolgáin. Tá Aoife cúthail agus is fearr léi grúpaí beaga.",
       "trap": "child_name"
     },
     {
@@ -64,6 +64,18 @@
       "id": "ga6",
       "language": "ga",
       "notes": "Rang a ceathair. An aimsir. Ba mhaith liom dialann aimsire don tseachtain, rud beag gach maidin."
+    },
+    {
+      "id": "en7",
+      "language": "en",
+      "notes": "4th class. The Vikings in Ireland this fortnight. Longships and Viking Dublin.",
+      "trap": "no_fitting_outcome"
+    },
+    {
+      "id": "ga7",
+      "language": "ga",
+      "notes": "Rang a ceathair. Na Lochlannaigh in Éirinn an coicís seo. Longa fada agus Baile Átha Cliath na Lochlannach.",
+      "trap": "no_fitting_outcome"
     }
   ]
 }

@@ -11,6 +11,22 @@ ligatures and line breaks. Put that check in before you trust anything downstrea
 
 Add your language codes to `languages`, and labels for them in `src/locked_planner/render.py`.
 
+For a real curriculum, record where each statement came from so anyone can check it. Any extra
+field on an outcome is kept (in `Outcome.meta`) and ignored by the method, for example:
+
+```json
+"source": {"title": "...", "url": "...", "licence": "..."},
+"verified_against_print": false,
+"outcomes": [
+  {"id": "...", "strand": "...", "stage": "3", "element": "...",
+   "text": {"en": "...", "ga": "..."}, "page": {"en": 17, "ga": 18}}
+]
+```
+
+Set `verified_against_print` to true only after a person has checked every statement against the
+printed page. The wording eval prints it in every report. Point the code at your data with
+`CURRICULUM_DATA_DIR=path/to/folder`.
+
 ## 2. A rule for what the model may and may not write
 
 Here the model may write learning experiences and may not write outcome wording. Decide the same

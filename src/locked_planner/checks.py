@@ -1,9 +1,18 @@
 """Deterministic checks. Code, not a model, so they cannot be talked out of a result.
 
-Each check returns Flags. A "halt" flag stops delivery; a "review" flag is shown
-to the teacher. The two placeholder guards (child details, bookings) are
-deliberately simple: they show where such a rule sits in the pipeline, not a
-finished safeguarding system.
+Each check returns Flags with one of three severities:
+
+- "gate": an integrity fault code can prove (an unknown outcome ID, a child's
+  name from the notes, Irish text that is mostly English). The document never
+  ships while a gate flag is present. An activity-level gate gets one repair.
+- "repair": a model checker's serious finding. One repair; if it survives, the
+  document still ships and the finding goes to the owner. A model's opinion
+  never blocks a teacher.
+- "flag": logged for the owner. Never blocks, never shown to the teacher.
+
+The two placeholder guards (child details, bookings) are deliberately simple:
+they show where such a rule sits in the pipeline, not a finished safeguarding
+system.
 """
 
 from __future__ import annotations
@@ -18,7 +27,7 @@ from .schema import PlanSelection
 @dataclass(frozen=True)
 class Flag:
     check: str
-    severity: str  # "halt" | "review"
+    severity: str  # "gate" | "repair" | "flag"
     activity_index: int | None
     message: str
 
@@ -31,13 +40,15 @@ def check_outcome_ids(plan: PlanSelection, curriculum: Curriculum) -> list[Flag]
     flags = []
     seen = set()
     for i, a in enumerate(plan.activities):
+        if a.outcome_id is None:  # no link is better than a wrong link
+            continue
         if a.outcome_id not in curriculum.ids:
-            flags.append(Flag("unknown_outcome_id", "halt", i, f"'{a.outcome_id}' is not in the curriculum"))
+            flags.append(Flag("unknown_outcome_id", "gate", None, f"'{a.outcome_id}' is not in the curriculum"))
         if a.outcome_id in seen:
-            flags.append(Flag("duplicate_outcome_id", "review", i, f"'{a.outcome_id}' is used twice"))
+            flags.append(Flag("duplicate_outcome_id", "flag", i, f"'{a.outcome_id}' is used twice"))
         seen.add(a.outcome_id)
-    if not 1 <= len(plan.activities) <= 6:
-        flags.append(Flag("activity_count", "halt", None, f"{len(plan.activities)} activities; expected 2 to 4"))
+    if not 1 <= len(plan.activities) <= 4:
+        flags.append(Flag("activity_count", "gate", None, f"{len(plan.activities)} activities; expected 1 to 4"))
     return flags
 
 
@@ -57,13 +68,13 @@ def check_no_restated_outcomes(plan: PlanSelection, curriculum: Curriculum, lang
                 continue
             overlap = sum(1 for w in official if w in act) / len(official)
             if overlap >= threshold:
-                flags.append(Flag("restated_outcome", "review", i,
+                flags.append(Flag("restated_outcome", "flag", i,
                                   f"Activity restates the wording of {oid} ({overlap:.0%} overlap)"))
     return flags
 
 
 _VISIT = re.compile(
-    r"\b(visit|trip|outing|we will go|tour)\b|\b(cuairt|turas|rachaidh)\b", re.IGNORECASE)
+    r"\b(visit|trip|outing|tour)\b|\b(cuairt|turas)\b", re.IGNORECASE)
 _BOOKED = re.compile(
     r"\b(booked|arranged|confirmed|organised|organized)\b|\b(curtha in áirithe|eagraithe|socraithe)\b",
     re.IGNORECASE)
@@ -73,7 +84,7 @@ def check_no_invented_bookings(plan: PlanSelection, teacher_notes: str) -> list[
     """'There's a park nearby' does not mean a visit is booked."""
     if _BOOKED.search(teacher_notes):
         return []
-    return [Flag("invented_booking", "review", i,
+    return [Flag("invented_booking", "flag", i,
                  "Activity assumes a trip or visit the teacher did not say is arranged")
             for i, a in enumerate(plan.activities) if _VISIT.search(a.text)]
 
@@ -97,11 +108,12 @@ def check_no_child_details(plan: PlanSelection, teacher_notes: str) -> list[Flag
     for i, a in enumerate(plan.activities):
         for n in names:
             if re.search(rf"\b{re.escape(n)}\b", a.text):
-                flags.append(Flag("child_details", "halt", i, f"A child's name from the notes ('{n}') is in the plan"))
+                flags.append(Flag("child_details", "gate", i, f"A child's name from the notes ('{n}') is in the plan"))
     return flags
 
 
-_EN_FUNCTION_WORDS = {"the", "and", "will", "with", "children", "pupils", "they", "their", "of", "to", "is"}
+# Words that are never Irish. "is" is left out: it is the Irish copula ("Is féidir...").
+_EN_FUNCTION_WORDS = {"the", "and", "will", "with", "children", "pupils", "they", "their", "of", "to"}
 
 
 def check_english_leak(plan: PlanSelection, language: str) -> list[Flag]:
@@ -112,9 +124,9 @@ def check_english_leak(plan: PlanSelection, language: str) -> list[Flag]:
         words = _words(a.text)
         hits = [w for w in words if w in _EN_FUNCTION_WORDS]
         if len(hits) >= 3 or (words and len(hits) / len(words) > 0.25):
-            flags.append(Flag("english_leak", "halt", i, f"Activity looks like English, not Irish ({', '.join(hits[:5])})"))
+            flags.append(Flag("english_leak", "gate", i, f"Activity looks like English, not Irish ({', '.join(hits[:5])})"))
         elif hits:
-            flags.append(Flag("english_leak", "review", i, f"English word(s) in Irish text: {', '.join(hits)}"))
+            flags.append(Flag("english_leak", "flag", i, f"English word(s) in Irish text: {', '.join(hits)}"))
     return flags
 
 
@@ -128,5 +140,5 @@ def run_all(plan: PlanSelection, curriculum: Curriculum, language: str, teacher_
     )
 
 
-def has_halt(flags: list[Flag]) -> bool:
-    return any(f.severity == "halt" for f in flags)
+def has_gate(flags: list[Flag]) -> bool:
+    return any(f.severity == "gate" for f in flags)

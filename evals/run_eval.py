@@ -32,11 +32,13 @@ from locked_planner.curriculum import load_curriculum  # noqa: E402
 from locked_planner.pipeline import ModelRefusal, generate  # noqa: E402
 from locked_planner.schema import RubricScores  # noqa: E402
 
-# Model setups under test. Add or remove freely; keep everything else fixed.
+# Model setups under test. Only the writer model changes. The Irish meaning checker is pinned to
+# Sonnet in every setup, so a difference in Irish scores comes from the writer, not the checker.
+CHECKER_MODEL = "claude-sonnet-5-5"
 CONFIGS = {
-    "sonnet": {"model": "claude-sonnet-5-5"},
-    "haiku": {"model": "claude-haiku-5-5"},
-    "opus": {"model": "claude-opus-5-5"},
+    "sonnet": {"model": "claude-sonnet-5-5", "checker_model": CHECKER_MODEL},
+    "haiku": {"model": "claude-haiku-5-5", "checker_model": CHECKER_MODEL},
+    "opus": {"model": "claude-opus-5-5", "checker_model": CHECKER_MODEL},
 }
 JUDGE_MODEL = "claude-opus-5-5"
 
@@ -88,6 +90,10 @@ def make_client(dry_run: bool):
 
 def caveats(by_config: dict, n_inputs: int) -> list[str]:
     notes = []
+    for k, v in by_config.items():
+        if v["halted"]:
+            notes.append(f"{k}: {v['halted']} of {v['n']} drafts were not delivered and are not in its mean. "
+                         f"Read the mean with the not-delivered count, not alone.")
     means = sorted(((statistics.mean(v["scores"]), k) for k, v in by_config.items() if v["scores"]), reverse=True)
     if len(means) >= 2 and means[0][0] - means[1][0] < 1.0:
         notes.append(f"The top two setups are within 1 point ({means[0][1]} {means[0][0]:.1f} vs "
@@ -200,7 +206,7 @@ def main(argv=None) -> Path:
         return f"{statistics.mean(v):.1f}" if v else "n/a"
 
     lines = ["# Results" + (" (DRY RUN: scripted outputs, not real scores)" if args.dry_run else ""), "",
-             f"{len(inputs)} inputs x {len(configs)} setups. Judge: {args.judge}.", "",
+             f"{len(inputs)} inputs x {len(configs)} setups. Judge: {args.judge}. Irish checker: {CHECKER_MODEL}.", "",
              "| Setup | Model | Mean /30 | English | Irish | Not delivered | Cost per doc (USD) | Seconds per doc |",
              "|---|---|---|---|---|---|---|---|"]
     for name, b in by.items():

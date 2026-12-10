@@ -1,92 +1,122 @@
 # Curriculum-locked planner
 
-**The model chooses curriculum outcome IDs. Code inserts the official wording, word for word.**
+**Claude chooses the curriculum outcomes. Code inserts the official wording, word for word.**
 
-This is a small, working demo of the method behind [TeachersTech](https://teacherstech.ie), a live
-service that turns Irish primary teachers' own notes into curriculum-grounded plans in English and
-Irish. The production system stays private. This repo shows the method with a **made-up curriculum**
-and **made-up examples**, so anyone can run it, read it and adapt it for another country or language.
+I'm a primary school teacher in Dublin. I run [TeachersTech](https://teacherstech.ie), which turns
+teachers' own notes into planning drafts in English and Irish. This repo is a small, open version of
+the method behind it, built so anyone can run it, read it and adapt it for another curriculum or
+language. The production system stays private; nothing in here is copied from it.
 
-## Why lock the curriculum
+## The problem
 
-Teachers are accountable for the official wording of their curriculum. A language model asked to
-"include the learning outcomes" will often reword them slightly, and in a lower-resource language
-such as Irish it can produce fluent wording that no official document ever printed. Checking every
-outcome by eye on every plan isn't realistic.
+A teacher's plan quotes the official curriculum, and the principal signs it. Ask a language model to
+"include the learning outcomes" and it will usually give you something close. Close isn't good
+enough: a word changes, a clause goes missing, and in Irish you can get fluent, confident wording
+that no official document ever printed.
 
-So the model never writes official text. It names outcomes by ID, and code copies the wording from a
-verified source. In this repo that rule is structural, not a prompt instruction: the model's output
-schema has no field for outcome wording (`src/locked_planner/schema.py`), and tests fail if the
-rendered document doesn't contain the exact source text.
+I learned how big that gap is the hard way. In July 2026 I built a bank of the new curriculum's
+Learning Outcomes in English and Irish, partly by copying text out of the official PDFs and partly
+with AI models that searched for the wording and returned it. Later I compared the bank with the
+printed specifications. For Social and Environmental Education, all 65 English outcomes matched the
+page. Only 1 of the 65 Irish outcomes did. Across four curriculum areas, 252 of 346 Irish outcomes
+differed from the print: words changed, phrases paraphrased, and in places wording that was never on
+the page at all. It all looked finished.
+
+Nobody can check every outcome by eye on every plan. So the model doesn't get to write them.
+
+## The method
+
+1. **Claude chooses, code prints.** The model names outcomes by ID. Its output has no field for
+   outcome wording at all (`src/locked_planner/schema.py`). Code copies the wording from a verified
+   source.
+2. **Check the finished document anyway.** The plan is re-read with a word-level wording check before
+   it goes out. If it ever failed, the plan would stop.
+3. **No link is better than a wrong link.** If nothing in the curriculum fits the teacher's notes,
+   the plan says so instead of quoting something loosely related.
+4. **A separate checker for the Irish.** The writer doesn't mark its own work. A second call checks
+   the Irish, taught with worked before-and-after examples, including correct Irish it must not flag.
+   Its findings must quote words that are really in the text, or they're thrown out.
+5. **Repair one section, once.** Only the flagged activity goes back. Rewriting the whole document to
+   fix one sentence tends to break something else.
+6. **Code can stop a plan. A model's opinion can't.** Faults code can prove (an outcome ID that
+   doesn't exist, a child's name from the notes, Irish that is mostly English) get one repair and
+   then stop the plan. A model checker's finding gets one repair; if it survives, the plan still goes
+   out and the finding goes to the owner. Teachers shouldn't be blocked by a checker's false alarm.
+7. **The teacher stays the author.** Every plan is marked as an AI-assisted draft to read and edit.
+
+## The wording rule
+
+One rule, used by the pipeline, the MCP server and the evals (`src/locked_planner/wording.py`):
+
+- Whitespace and line breaks don't count. Neither do straight versus curly quotes and apostrophes.
+- Everything else does: a changed, added or missing word, a fada, a capital, a full stop.
+
+It reports exactly what differs, for example: `'ar feadh seachtaine.' became 'thar sheachtain.'`
 
 ## What's in it
 
 ```
-plugin/                              A Claude Code plugin (Skill plus MCP server)
-  skills/curriculum-locked-plan/     The planning workflow as a Claude Skill
-  mcp/server.py                      Read-only MCP server: list_outcomes, get_outcome_text, render_outcomes
-  data/curriculum.json               Toy bilingual curriculum: 8 outcomes, English and Irish (FICTIONAL)
-  data/error_pairs.json              Made-up Irish before-and-after error pairs, with severity tiers
+data/ncca-ste-stage3/                Real sample: the 12 Stage 3 STE Learning Outcomes, English and Irish,
+                                     with printed page numbers and a print-verification sheet
+plugin/                              A Claude Code plugin: a Skill plus an MCP server
+  mcp/server.py                      Read-only tools: list, search, get and render outcomes;
+                                     check one outcome's wording, or every outcome in a finished plan
+  skills/curriculum-locked-plan/     The planning workflow as a Skill. It must pass the wording check
+                                     before it hands a plan back
+  data/curriculum.json               A tiny made-up curriculum used by the tests
+  data/error_pairs.json              Made-up Irish error examples, with severity tiers
 src/locked_planner/                  The same method as an API pipeline
-  pipeline.py                        Generate, check, repair by section, then render or halt
-  checks.py                          Deterministic checks (code, not a model)
-  render.py                          Where official wording enters the document
-evals/                               Blind comparison harness: rubric, letter-coded drafts, cost, latency
-tests/                               40 offline tests; no API key needed
+evals/
+  run_wording_eval.py                With and without the lock: how often is the wording exactly right?
+  run_eval.py                        Blind comparison of models: rubric, letter-coded drafts, cost, time
+tools/extract_ste_stage3.py          How the real sample was taken from the PDFs
+tests/                               76 offline tests; no API key needed
 ```
 
-### The pipeline
+The tests use scripted model outputs, so they prove the plumbing, not the models. The evals are for
+the models.
 
-```
-teacher notes
-  -> model chooses outcome IDs and writes the activities      generate
-  -> deterministic checks                                     code
-  -> Irish meaning check, in a separate call                  check (Irish only)
-  -> repair only the flagged activity, once                   repair by section
-  -> re-check; still serious? halt and deliver nothing        gate
-  -> code inserts the official outcome wording                render
-```
+## The real curriculum sample
 
-Design choices, each tested:
+`data/ncca-ste-stage3/` holds the twelve Stage 3 (third and fourth class) Learning Outcomes from the
+Science, Technology and Engineering Education specification, in English and Irish.
 
-- **Official text is inserted, never generated.** Unknown IDs halt the run.
-- **The writer doesn't grade its own work.** The Irish meaning check is a separate call with its own
-  prompt, fed with worked before-and-after error pairs, because concrete examples work far better
-  than instructions such as "do not invent words".
-- **The checker is checked too.** A finding must quote words that are really in the text, or it's
-  discarded. Correct Irish is included as a "do not flag" example, because false alarms cost
-  teachers time.
-- **Severity tiers.** `halt` (meaning changed, unsafe, nonsense) stops delivery. `review` (a mutation,
-  a stray English word) is shown to the teacher. A checker that halts on everything is as unusable
-  as one that halts on nothing.
-- **Repair by section, not by rewrite.** Only the flagged activity is sent back, once. A global "improve
-  the whole document" pass tends to fix some errors and create new ones elsewhere.
-- **Placeholder safeguarding guards.** A child's name from the notes must not reach the plan, and a
-  park "near the school" doesn't mean a visit is booked. These are deliberately simple; they show
-  where such rules sit in the pipeline.
-- **Teacher as final gate.** Every document is marked as an AI-assisted draft.
+They were taken from the published PDFs by page position, not by copying the text, then checked:
+twelve in each language, strands matching row by row, and the key competency initials printed after
+each outcome pairing up across the two languages (AL with FG, CL with CT and so on), which is a cheap
+way to prove the English and Irish rows line up.
+
+None of that replaces the printed page. A PDF's text layer can differ from what's printed, and in
+Irish it often does. So the file says `verified_against_print: false` until a person has ticked
+every statement in `VERIFICATION.md` against the print.
+
+Source: *Science, Technology, Engineering and Mathematics (STEM) Education Specification for Primary
+and Special Schools* (2025), prepared by the National Council for Curriculum and Assessment (NCCA)
+for the Department of Education and Youth,
+[curriculumonline.ie](https://www.curriculumonline.ie/primary/curriculum-areas/updated-science-technology-engineering-and-mathematics-(stem)-education/).
+© NCCA. Reuse of this sample with attribution was confirmed with official sources. This project is not affiliated with or endorsed by
+the NCCA or the Department.
 
 ## Run it
 
 ```bash
 pip install -e ".[dev]"
-python -m pytest                          # 40 tests, offline
-python evals/run_eval.py --dry-run        # whole eval flow with scripted outputs, no API key
+python -m pytest                                    # 76 tests, offline
+python evals/run_wording_eval.py --dry-run          # the with/without flow, scripted outputs
+python evals/run_eval.py --dry-run                  # the model comparison flow, scripted outputs
 ```
 
-With Anthropic credentials (`ant auth login`, or set `ANTHROPIC_API_KEY`):
-
-```python
-import anthropic
-from locked_planner import generate
-
-r = generate("Rang a ceathair. Leictreachas. Tá sé threalamh againn.", "ga", client=anthropic.Anthropic())
-print(r.status)
-print(r.document)
-```
+To use the real sample instead of the toy curriculum:
 
 ```bash
-python evals/run_eval.py --configs sonnet,haiku     # real blind comparison: 12 inputs x 2 setups
+export CURRICULUM_DATA_DIR=data/ncca-ste-stage3
+```
+
+With an Anthropic API key (`ANTHROPIC_API_KEY`):
+
+```bash
+python evals/run_wording_eval.py --data data/ncca-ste-stage3 --models sonnet,haiku --conditions free,locked,recall
+python evals/run_eval.py --configs sonnet,haiku
 ```
 
 ### As a Claude Code plugin
@@ -97,28 +127,45 @@ claude plugin marketplace add ./curriculum-locked-planner
 claude plugin install curriculum-locked-planning@curriculum-locked-planner
 ```
 
-Then ask Claude Code for a plan from your notes. The Skill fetches the official wording from the MCP
-server and pastes it unchanged.
-
-## The evaluation harness
-
-`evals/run_eval.py` changes one variable at a time: prompts, data and checks stay fixed and only the
-model changes. Drafts are letter-coded per input, the key goes in `private/`, and a model judge
-scores by letter against `evals/rubric.md` (6 criteria, out of 30). It also writes a blind pack and
-a score sheet for human scorers, and records cost and latency per document.
-
-The report warns when the top two setups are within a point, when the sample is small, and that
-model-judge scores need checking against blind human scores, especially in Irish. I learned that
-the hard way: a 0.2-point gap between two models in a real comparison was not a real difference.
+Then ask Claude Code for a plan from your notes. Claude does retype the wording in this route, so
+it's the `check_plan_outcomes` step, not the copy and paste, that makes it safe.
 
 ## Results
 
-Not run yet in this repo. [Add the live run's table here, with the date and models.]
+[LIVE RESULTS GO HERE, with the date and the models: the wording eval first, then the model
+comparison. Report what still fails.]
+
+## Evaluation, and its limits
+
+`run_wording_eval.py` keeps everything the same except one thing:
+
+- **free**: the model has the official wording in front of it and types it into the plan itself,
+  which is how most people would do it;
+- **locked**: the model names IDs and code inserts the wording;
+- **recall**: the model sees only the IDs and strands and quotes from memory (real curricula only).
+
+Every quote is scored with the wording rule and every miss is listed, so you can see what kind of
+mistakes the lock removes.
+
+`run_eval.py` compares models on plan quality. Only the writer model changes; the Irish checker is
+the same in every setup. Drafts are letter-coded, a model judge scores them against
+`evals/rubric.md`, and it writes a blind pack for teachers to score. Its report warns when two setups
+are within a point and when the sample is small. A model judge is a first pass, not a verdict,
+especially in Irish. When I compared models for TeachersTech, Claude Sonnet 5.5 scored 26.9 out of 30
+and Google's Gemini 4 Argon 26.7. An external reviewer pointed out that a 0.2-point gap, without
+per-example scores, repeat runs and agreement between reviewers, isn't evidence of a real
+difference. That's why the report says so before you can quote it.
 
 ## How this was built
 
-I built this with Claude Code. I designed the method, the rules and the tests it had to pass, and I
-checked the Irish; Claude wrote most of the code. That is also how the production system was built.
+I designed the method, the rules and the checks, decided what counts as a pass, and checked the
+Irish. Claude Code wrote most of the code.
+
+TeachersTech grew up the same way. It started in April 2025 as Tally forms, Make automations and
+OpenAI models, worked out in ChatGPT conversations. In July 2026 I moved my building to Claude and
+Claude Code, and in November 2026 every product moved to Anthropic models. The lessons in this repo,
+especially "the model chooses, code prints" and "check against the printed page", came from fixing
+real mistakes in that system.
 
 ## Adapting it
 
@@ -126,5 +173,5 @@ See [ADAPTING.md](ADAPTING.md) for using another curriculum or language.
 
 ## Licence
 
-Apache-2.0. The curriculum, error pairs and teacher notes in this repo are fictional and written for
-the demo.
+Code: Apache-2.0. The toy curriculum, error examples and teacher notes are made up for this demo.
+The NCCA sample is official text, credited above.

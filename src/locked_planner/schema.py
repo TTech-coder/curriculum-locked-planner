@@ -1,8 +1,12 @@
 """What the model is allowed to return.
 
 The design rule lives in this file: there is no field for outcome wording. The
-model can only name an outcome ID and write the learning experience for it.
+model can only name an outcome ID (or none) and write the learning experience.
 Official text is added later by code (see render.py).
+
+QuotedPlan is the exception, and it is only used by the wording eval as the
+"without the lock" condition: there the model writes the wording itself, so we
+can measure how often it gets it exactly right.
 """
 
 from __future__ import annotations
@@ -13,17 +17,31 @@ from pydantic import BaseModel, Field
 
 
 class Activity(BaseModel):
-    outcome_id: str = Field(description="One of the outcome IDs from the catalogue, e.g. SCI.3")
+    outcome_id: str | None = Field(
+        description="One of the outcome IDs from the catalogue, e.g. SCI.3, or null if no outcome genuinely fits")
     text: str = Field(description="The learning experience, 1 to 3 sentences, in the plan language")
 
 
 class PlanSelection(BaseModel):
     """Model output for one plan. Note: no outcome text."""
 
-    activities: list[Activity] = Field(description="2 to 4 activities, one per chosen outcome")
+    activities: list[Activity] = Field(description="1 to 4 activities")
 
 
-Severity = Literal["halt", "review"]
+class QuotedActivity(BaseModel):
+    outcome_id: str
+    outcome_text: str = Field(description="The official wording of the outcome, exactly as in the catalogue")
+    text: str
+
+
+class QuotedPlan(BaseModel):
+    """Eval only: the 'without the lock' condition, where the model writes the wording."""
+
+    activities: list[QuotedActivity]
+
+
+# repair: sent back to be fixed once. flag: logged for the owner, never blocks.
+Severity = Literal["repair", "flag"]
 
 
 class Finding(BaseModel):

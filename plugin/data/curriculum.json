@@ -1,7 +1,10 @@
 {
   "name": "Toy Science Curriculum, 3rd and 4th Class",
   "notice": "FICTIONAL. Written for this demo. It is not the Primary Curriculum Framework or any official specification. Swap in your own verified source text (see ADAPTING.md).",
-  "languages": ["en", "ga"],
+  "languages": [
+    "en",
+    "ga"
+  ],
   "outcomes": [
     {
       "id": "SCI.1",
@@ -40,7 +43,7 @@
       "strand": "Energy and forces",
       "text": {
         "en": "Explore how shadows change during the day.",
-        "ga": "Iniúchadh a dhéanamh ar conas a athraíonn scáthanna i rith an lae."
+        "ga": "Iniúchadh a dhéanamh ar an gcaoi a n-athraíonn scáthanna i rith an lae."
       }
     },
     {
@@ -56,7 +59,7 @@
       "strand": "Environmental awareness",
       "text": {
         "en": "Record observations of the weather over a week.",
-        "ga": "Breathnuithe ar an aimsir a thaifeadadh thar sheachtain."
+        "ga": "Breathnuithe ar an aimsir a thaifeadadh ar feadh seachtaine."
       }
     },
     {

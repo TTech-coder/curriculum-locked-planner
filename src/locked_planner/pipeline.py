@@ -5,8 +5,12 @@
         -> deterministic checks                              (code)
         -> Irish meaning check, separate call                (check; Irish only)
         -> repair only the flagged activity, once            (repair)
-        -> re-check; still serious? halt, don't deliver      (gate)
+        -> re-check; integrity fault left? halt              (gate)
         -> code inserts official outcome wording             (render)
+        -> re-read the document with the wording check       (verify)
+
+Model findings that survive the repair do not block delivery: they go to the
+owner. Only faults that code can prove (a gate flag) stop a document.
 """
 
 from __future__ import annotations
@@ -18,7 +22,7 @@ from dataclasses import dataclass, field
 from . import checks
 from .checks import Flag
 from .curriculum import Curriculum, load_curriculum, load_error_pairs
-from .render import render_plan
+from .render import render_plan, verify_document
 from .schema import Activity, MeaningCheck, PlanSelection, RepairedActivity
 
 DEFAULT_MODEL = "claude-sonnet-5-5"
@@ -40,6 +44,7 @@ class CallRecord:
 @dataclass
 class Result:
     status: str  # "delivered" | "halted"
+    # flags are for the owner (diagnostics), never printed in the teacher's document
     language: str
     plan: PlanSelection | None
     flags: list[Flag]
@@ -83,8 +88,8 @@ LANGUAGE_NAMES = {"en": "English", "ga": "Irish (Gaeilge)"}
 def generation_prompt(curriculum: Curriculum, language: str) -> str:
     return f"""You help a primary teacher plan science lessons.
 
-Choose 2 to 4 outcomes from this catalogue that best fit the teacher's notes, and write one
-learning experience for each, in {LANGUAGE_NAMES[language]}.
+Write 1 to 4 learning experiences for the teacher's notes, in {LANGUAGE_NAMES[language]}, and link
+each one to the outcome in this catalogue that it genuinely serves.
 
 <catalogue>
 {curriculum.catalogue(language)}
@@ -93,6 +98,8 @@ learning experience for each, in {LANGUAGE_NAMES[language]}.
 Rules:
 - Name outcomes only by their ID. Do not copy or reword the outcome text: the official wording is
   added to the document by code, word for word, and any version you write would compete with it.
+- Link an outcome only when the activity clearly serves it. If no outcome fits, set outcome_id to
+  null. No link is better than a wrong link.
 - Each learning experience is 1 to 3 sentences describing what the children do.
 - Use only what the teacher's notes give you. If a place is nearby, do not assume a visit is booked.
 - Never include a child's name or personal details, even if the notes mention one.
@@ -115,7 +122,10 @@ Another system wrote them; your job is to find errors, not to rewrite.
 Severity:
 {tiers}
 
-Worked examples of real error patterns (before and after):
+Use "repair" for errors that change meaning, reverse an instruction, create a safety risk or are
+nonsense. Use "flag" for real errors that do not change what children do.
+
+Worked examples of error patterns (before and after):
 
 {examples}
 
@@ -131,7 +141,7 @@ def repair_prompt() -> str:
 
 def meaning_check(client, model: str, plan: PlanSelection, teacher_notes: str, calls: list[CallRecord],
                   effort: str | None = None) -> tuple[list[Flag], int]:
-    payload = json.dumps([{"index": i, "outcome_id": a.outcome_id, "text": a.text}
+    payload = json.dumps([{"index": i, "text": a.text}
                           for i, a in enumerate(plan.activities)], ensure_ascii=False, indent=1)
     out: MeaningCheck = _parse(client, "meaning_check", model, meaning_check_prompt(),
                                f"<teacher_notes>\n{teacher_notes}\n</teacher_notes>\n\n<activities>\n{payload}\n</activities>",
@@ -163,20 +173,25 @@ def generate(teacher_notes: str, language: str = "en", *, client, model: str = D
     def all_flags(p: PlanSelection) -> tuple[list[Flag], int]:
         flags = checks.run_all(p, curriculum, language, teacher_notes)
         discarded = 0
-        if language == "ga" and not checks.check_outcome_ids(p, curriculum):
+        if language == "ga" and not checks.has_gate(checks.check_outcome_ids(p, curriculum)):
             mflags, discarded = meaning_check(client, checker_model, p, teacher_notes, calls, effort)
             flags += mflags
         return flags, discarded
 
     flags, discarded = all_flags(plan)
 
-    # Repair by section: only activities with a halt flag, once each. Never a whole-document rewrite.
-    to_fix = sorted({f.activity_index for f in flags if f.severity == "halt" and f.activity_index is not None})
-    unfixable = any(f.severity == "halt" and f.check in {"unknown_outcome_id", "activity_count"} for f in flags)
-    if to_fix and not unfixable:
+    # A gate fault with no activity to repair (unknown ID, wrong count) cannot be fixed by section.
+    if any(f.severity == "gate" and f.activity_index is None for f in flags):
+        return Result("halted", language, plan, flags, None, calls, discarded)
+
+    # Repair by section: only flagged activities, once each. Never a whole-document rewrite.
+    to_fix = sorted({f.activity_index for f in flags
+                     if f.severity in ("gate", "repair") and f.activity_index is not None})
+    if to_fix:
         activities = list(plan.activities)
         for i in to_fix:
-            problems = "\n".join(f"- {f.message}" for f in flags if f.activity_index == i and f.severity == "halt")
+            problems = "\n".join(f"- {f.message}" for f in flags
+                                 if f.activity_index == i and f.severity in ("gate", "repair"))
             fixed: RepairedActivity = _parse(
                 client, f"repair_{i}", model, repair_prompt(),
                 f"<activity>\n{activities[i].text}\n</activity>\n<problems>\n{problems}\n</problems>",
@@ -186,6 +201,12 @@ def generate(teacher_notes: str, language: str = "en", *, client, model: str = D
         flags, d2 = all_flags(plan)
         discarded += d2
 
-    if checks.has_halt(flags):
+    if checks.has_gate(flags):
         return Result("halted", language, plan, flags, None, calls, discarded)
-    return Result("delivered", language, plan, flags, render_plan(plan, curriculum, language, flags), calls, discarded)
+
+    document = render_plan(plan, curriculum, language)
+    problems = verify_document(document, curriculum, language)
+    if problems:  # cannot happen unless render.py is broken; fail closed if it does
+        flags.append(Flag("render_mismatch", "gate", None, "; ".join(problems)))
+        return Result("halted", language, plan, flags, None, calls, discarded)
+    return Result("delivered", language, plan, flags, document, calls, discarded)
