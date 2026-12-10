@@ -120,3 +120,15 @@ def test_wording_eval_dry_run_scores_drift(tmp_path):
     assert any(not x["matches"] for x in free)  # the scripted drift is caught
     report = (out / "report.md").read_text(encoding="utf-8")
     assert "DRY RUN" in report and "Every miss" in report
+
+
+def test_wording_eval_recall_runs_on_irish_only_and_shows_english_wording(tmp_path):
+    from evals import run_wording_eval
+    from locked_planner import load_curriculum as lc
+
+    out = run_wording_eval.main(["--dry-run", "--out", str(tmp_path / "r"), "--only", "en1,ga1",
+                                 "--conditions", "recall"])
+    results = json.loads((out / "results.json").read_text(encoding="utf-8"))
+    assert {r["language"] for r in results} == {"ga"}
+    prompt = run_wording_eval.free_prompt(lc(), "ga", show_wording=False)
+    assert CUR.official_text("SCI.3", "en") in prompt and CUR.official_text("SCI.3", "ga") not in prompt

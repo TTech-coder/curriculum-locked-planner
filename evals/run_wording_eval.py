@@ -6,9 +6,10 @@ Same teacher notes, same models, same catalogue. Only one thing changes:
              official wording in front of it in the prompt. This is the usual approach:
              "here is the curriculum, include the outcomes".
     locked   The model names outcome IDs only; code inserts the wording (this repo's pipeline).
-    recall   Optional. The model sees outcome IDs and strands but not the wording, and quotes
-             from memory. Only meaningful with a real, published curriculum; with the toy
-             curriculum the model cannot know the wording, so it measures nothing.
+    recall   Optional, Irish inputs only. The model sees the official English wording and must
+             give the official published Irish wording, from what it knows. This is how a bank
+             gets built when nobody checks the print. Only meaningful with a real, published
+             curriculum; with the toy curriculum there is no published Irish to know.
 
 Every quoted outcome is scored with the same word-level check the MCP server exposes
 (locked_planner.wording): whitespace and quote style are ignored, every changed, added or
@@ -48,8 +49,9 @@ def free_prompt(curriculum, language: str, show_wording: bool) -> str:
         cat = curriculum.catalogue(language)
         how = "Copy each chosen outcome's official wording into outcome_text exactly as it appears in the catalogue."
     else:
-        cat = "\n".join(f"{o.id} [{o.strand_in(language)}]" for o in curriculum.outcomes())
-        how = "Write each chosen outcome's official published wording into outcome_text, exactly as published."
+        cat = curriculum.catalogue("en")
+        how = ("The catalogue is in English. Write each chosen outcome's official published Irish wording into "
+               "outcome_text, exactly as it is printed in the Irish-language specification.")
     return f"""You help a primary teacher plan science lessons.
 
 Choose 1 to 4 outcomes that fit the teacher's notes and write one learning experience for each, in
@@ -142,6 +144,8 @@ def main(argv=None) -> Path:
     for item in inputs:
         for mname, model in models.items():
             for cond in conditions:
+                if cond == "recall" and item["language"] != "ga":
+                    continue
                 try:
                     r = run_one(client, curriculum, item, model, cond)
                 except ModelRefusal:
