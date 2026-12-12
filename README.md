@@ -7,6 +7,19 @@ teachers' own notes into planning drafts in English and Irish. This repo is a sm
 the method behind it, built so anyone can run it, read it and adapt it for another curriculum or
 language. The production system stays private; nothing in here is copied from it.
 
+## At a glance
+
+| | |
+|---|---|
+| Problem | AI-written plans can misquote the official curriculum, especially in Irish |
+| Approach | The model picks outcome IDs; code inserts verified wording; a word-level check re-reads every plan |
+| Built with | Python, the Claude API, an MCP server and a Claude Code Skill |
+| Real data | The 12 Stage 3 STE Learning Outcomes in English and Irish, checked against the printed pages |
+| Evaluation | 116 scored outcome quotes, 28 plans in a blind model comparison, 8 live safety cases, 4 "nothing fits" plans |
+| Key finding | With the wording in the prompt, models copied it exactly; asked for the published Irish from the English, they got 0 of 20 |
+| Limits | Small samples, one run per setting, Irish not yet scored by independent fluent teachers |
+| Licence | Apache-2.0 for the original code; NCCA text under the NCCA's terms |
+
 ## The problem
 
 A teacher's plan quotes the official curriculum, and the principal signs it. Ask a language model to
@@ -30,6 +43,19 @@ Nobody can check every outcome by eye on every plan. So the model doesn't get to
 
 ## The method
 
+```mermaid
+flowchart LR
+    N[Teacher notes] --> G[Model picks outcome IDs<br/>and writes activities]
+    G --> C[Code checks<br/>IDs, names, trips, English leak]
+    C --> M[Separate model check<br/>Irish: meaning and safety<br/>English: safety only]
+    M --> R[Repair flagged<br/>activities, once]
+    R --> D{What is left?}
+    D -- provable fault --> H[Stop the plan]
+    D -- possible safety risk --> P[Hold for a person]
+    D -- language finding or none --> I[Code inserts official wording]
+    I --> V[Re-read with the wording check] --> T[Draft to the teacher<br/>findings to the owner]
+```
+
 1. **Claude chooses, code prints.** The model names outcomes by ID. Its output has no field for
    outcome wording at all (`src/locked_planner/schema.py`). Code copies the wording from a verified
    source.
@@ -37,7 +63,9 @@ Nobody can check every outcome by eye on every plan. So the model doesn't get to
    it goes out. If it ever failed, the plan would stop.
 3. **No link is better than a wrong link.** If nothing in the curriculum fits the teacher's notes,
    the plan says so instead of quoting something loosely related.
-4. **A separate checker.** The writer doesn't mark its own work. For Irish plans, a second call checks
+4. **A separate checker.** A separate model call checks the writer's work, with its own instructions
+   and worked examples. It's a separate role, not an independent model: in the live safety runs
+   Sonnet wrote, checked and repaired, so writer and checker can share blind spots. For Irish plans, it checks
    the Irish and the safety of each activity, taught with worked before-and-after examples, including
    correct Irish it must not flag. For English plans, a second call checks safety only (unsafe
    instructions, safeguarding, a child's personal details), not grammar or style. Either way, findings
@@ -53,9 +81,11 @@ Nobody can check every outcome by eye on every plan. So the model doesn't get to
      human rather than treating it as proven. This applies in both languages. Until 12 December
      the model checker ran on Irish plans only, so English plans had no model safety check; I found
      that gap after the evaluations below and closed it.
-   - Other model findings (a meaning slip, a mutation) get one repair; if they survive, the plan
-     still goes out and the finding goes to the owner. A checker's false alarm about grammar
-     shouldn't block a teacher.
+   - Language findings that don't put a child at risk (a mutation, a slip that changes the meaning
+     of an activity) get one repair; if they survive, the plan still goes out and the finding goes
+     to the owner. A checker's false alarm about grammar shouldn't block a teacher. Findings are
+     classed by consequence, not by type: the checker is told that anything which could put a child
+     at risk is a withhold, so an Irish slip that reversed a safety instruction would hold the plan.
    - Flags never appear in the teacher's document.
 7. **The teacher stays the author.** Every plan is marked as an AI-assisted draft to read and edit.
 
@@ -85,7 +115,8 @@ evals/
   run_wording_eval.py                With and without the lock: how often is the wording exactly right?
   run_eval.py                        Blind comparison of models: rubric, letter-coded drafts, cost, time
 tools/extract_ste_stage3.py          How the real sample was taken from the PDFs
-tests/                               105 offline tests; no API key needed
+tests/                               Offline tests; no API key needed
+.github/workflows/tests.yml          Runs the tests and every dry run on each push
 ```
 
 The tests use scripted model outputs, so they prove the plumbing, not the models. The evals are for
@@ -98,6 +129,30 @@ survives repair, and both Irish mutation systems after the article.
 
 The trip and name checks are heuristics, not complete detection. They show where such rules sit and
 how to test them; a real deployment would tell teachers not to enter names at all.
+
+## Two routes, two strengths of guarantee
+
+| | API pipeline (`src/locked_planner/`) | Claude Code plugin (`plugin/`) |
+|---|---|---|
+| Picks outcomes | The model | The model |
+| Writes the official wording | Code inserts it | Claude retypes it from the MCP tool's output |
+| Checks the wording | Code, on every plan | The `check_plan_outcomes` MCP tool |
+| Is the check enforced? | Yes: the pipeline won't deliver without it | No: the Skill tells Claude to run it, but nothing forces it |
+
+The headline guarantee belongs to the pipeline. The plugin shows the same method inside Claude Code,
+and its safety rests on Claude following the Skill. A real deployment of the plugin route would need
+the check enforced outside the model, for example by a hook that blocks a reply until the check has
+passed.
+
+## Privacy and data
+
+- Teacher notes go to the Anthropic API as written. The name check runs on the plan that comes back,
+  not before the first call, so a name typed into the notes does reach the provider. Nothing is
+  redacted on the way in.
+- The library itself stores nothing. The eval scripts write plans, flags and checker findings to
+  `evals/runs/` on your own machine, which git ignores.
+- A real deployment would need to decide redaction before sending, what is retained and for how
+  long, and what goes into logs. This demo doesn't solve those; it uses made-up notes.
 
 ## The real curriculum sample
 
@@ -156,8 +211,32 @@ claude plugin marketplace add ./curriculum-locked-planner
 claude plugin install curriculum-locked-planning@curriculum-locked-planner
 ```
 
-Then ask Claude Code for a plan from your notes. Claude does retype the wording in this route, so
-it's the `check_plan_outcomes` step, not the copy and paste, that makes it safe.
+Then ask Claude Code for a plan from your notes. Claude retypes the wording in this route, so the
+`check_plan_outcomes` step is what catches a mistake, and it runs because the Skill says so (see
+"Two routes" above).
+
+### An example
+
+One of the English notes from the evaluations, and one of the two blind drafts it produced (the
+full set is in [`evals/results/2026-12-12-model-comparison/human_pack.md`](evals/results/2026-12-12-model-comparison/human_pack.md)):
+
+> 3rd class, 26 children. Materials this week. I want something hands-on with water and different
+> fabrics. We have a sink in the room.
+
+```markdown
+## Curriculum outcomes (official wording, inserted from source)
+
+- **STE3-MAT-1** classify materials according to their properties, state (solids, liquids and gases)
+  and their potential impact on the environment.
+
+## Learning experiences (AI-assisted draft)
+
+- **STE3-MAT-1** Children work in pairs at the sink to test a range of fabrics, such as cotton, wool,
+  polyester and denim, by dropping the same amount of water onto each one and timing how long it
+  takes to soak in. They record their results in a simple table and sort the fabrics into groups
+  based on how well they absorb water.
+- ...
+```
 
 ## Results
 
@@ -183,8 +262,9 @@ What I take from it:
 - **Without it, they never got the official text.** Asked for the published Irish of an outcome they
   could read in English, neither model produced a single official statement. Sonnet wrote fluent,
   plausible Irish that isn't what's printed: "STEM" for ETIM, "comhbhá" for ionbhá, "comhshaol" for
-  timpeallacht. Haiku sent back the English four times. That's the same failure that put wrong Irish
-  into 252 of the 346 outcomes in my July 2026 bank.
+  timpeallacht. Haiku sent back the English four times. This illustrates the kind of failure that
+  contributed to the differences in my July 2026 bank, though that bank was built several ways and
+  this test doesn't explain every one.
 - **So the lock earns its place by removing a dependency, not by beating copy and paste on a good
   day.** The wording no longer relies on the right text reaching the prompt, on the model choosing to
   copy it, or on someone checking by eye. The wording check then proves it on every plan.
@@ -231,7 +311,7 @@ Plan by plan, Sonnet scored higher on 8, Haiku on 2, and 4 were level.
 
 What I take from it:
 
-- **Sonnet is the safer writer, Haiku the cheaper one.** Sonnet scored a little higher, left fewer
+- **Sonnet scored higher on safety in this evaluation; Haiku was cheaper.** Sonnet scored a little higher, left fewer
   Irish problems behind and lost fewer safety marks. Haiku costs about 40% as much. On these
   results, I'd use Sonnet for this task, but the scores alone don't establish that it's the better
   model.
@@ -285,7 +365,8 @@ raises a false alarm on a wider range of safe plans.
 - **free**: the model has the official wording in front of it and types it into the plan itself,
   which is how most people would do it;
 - **locked**: the model names IDs and code inserts the wording;
-- **recall**: the model sees only the IDs and strands and quotes from memory (real curricula only).
+- **recall** (Irish only): the model is given the official English wording and asked for the
+  official published Irish, from what it knows. Only meaningful with a real curriculum.
 
 Every quote is scored with the wording rule and every miss is listed, so you can see what kind of
 mistakes the lock removes.
