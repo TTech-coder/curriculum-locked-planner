@@ -1,0 +1,26 @@
+{"id": "en-01", "language": "en", "query": "plants", "expected": "STE3-LIV-2"}
+{"id": "en-02", "language": "en", "query": "habitats", "expected": "STE3-LIV-2"}
+{"id": "en-03", "language": "en", "query": "food chains", "expected": "STE3-LIV-3"}
+{"id": "en-04", "language": "en", "query": "human body", "expected": "STE3-LIV-1"}
+{"id": "en-05", "language": "en", "query": "solids, liquids and gases", "expected": "STE3-MAT-1"}
+{"id": "en-06", "language": "en", "query": "heating", "expected": "STE3-MAT-2"}
+{"id": "en-07", "language": "en", "query": "renewable", "expected": "STE3-ENF-1"}
+{"id": "en-08", "language": "en", "query": "simple machines", "expected": "STE3-ENF-2"}
+{"id": "en-09", "language": "en", "query": "light", "expected": "STE3-ENF-3"}
+{"id": "en-10", "language": "en", "query": "algorithms", "expected": "STE3-TEC-2"}
+{"id": "en-11", "language": "en", "query": "prototype", "expected": "STE3-ENG-1"}
+{"id": "en-12", "language": "en", "query": "animals and plants", "expected": "STE3-LIV-2", "note": "hard: words in a different order from the printed text"}
+{"id": "en-13", "language": "en", "query": "coding", "expected": "STE3-TEC-2", "note": "hard: teacher's word, not the printed one (algorithms, debugging)"}
+{"id": "ga-01", "language": "ga", "query": "plandaí", "expected": "STE3-LIV-2"}
+{"id": "ga-02", "language": "ga", "query": "biashlabhraí", "expected": "STE3-LIV-3"}
+{"id": "ga-03", "language": "ga", "query": "solaid", "expected": "STE3-MAT-1"}
+{"id": "ga-04", "language": "ga", "query": "téamh agus fuarú", "expected": "STE3-MAT-2"}
+{"id": "ga-05", "language": "ga", "query": "inathnuaite", "expected": "STE3-ENF-1"}
+{"id": "ga-06", "language": "ga", "query": "meaisini", "expected": "STE3-ENF-2", "note": "no fadas typed"}
+{"id": "ga-07", "language": "ga", "query": "solas", "expected": "STE3-ENF-3"}
+{"id": "ga-08", "language": "ga", "query": "algartaim", "expected": "STE3-TEC-2", "note": "printed form is mutated (halgartaim); substring search still finds it"}
+{"id": "ga-09", "language": "ga", "query": "an tsolais", "expected": "STE3-ENF-3", "note": "hard: t-prefix and genitive (solais vs solas)"}
+{"id": "ga-10", "language": "ga", "query": "fréamhshamhail", "expected": "STE3-ENG-1"}
+{"id": "neg-01", "language": "en", "query": "magnets", "expected": null, "note": "not in Stage 3 STE: must return nothing"}
+{"id": "neg-02", "language": "en", "query": "volcanoes", "expected": null, "note": "not in Stage 3 STE: must return nothing"}
+{"id": "neg-03", "language": "ga", "query": "maighnéid", "expected": null, "note": "not in Stage 3 STE: must return nothing"}
