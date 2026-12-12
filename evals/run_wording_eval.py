@@ -137,7 +137,12 @@ def main(argv=None) -> Path:
     conditions = args.conditions.split(",")
     inputs = json.loads(Path(args.inputs).read_text(encoding="utf-8"))["inputs"]
     if args.only:
-        inputs = [i for i in inputs if i["id"] in set(args.only.split(","))]
+        wanted = set(args.only.split(","))
+        inputs = [i for i in inputs if i["id"] in wanted]
+        missing = wanted - {i["id"] for i in inputs}
+        if missing:
+            sys.exit(f"No input called {', '.join(sorted(missing))} in {args.inputs}. "
+                     "If it was added recently, run git pull first.")
     out = Path(args.out or ROOT / "evals" / "runs" / ("wording-" + dt.datetime.now().strftime("%Y%m%d-%H%M%S")))
     out.mkdir(parents=True, exist_ok=True)
     if not args.dry_run and not os.environ.get("ANTHROPIC_API_KEY"):

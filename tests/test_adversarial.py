@@ -214,3 +214,11 @@ def test_wording_report_lists_trap_links(tmp_path):
                                  "--out", str(tmp_path / "w")])
     report = (out / "report.md").read_text(encoding="utf-8")
     assert "'Nothing fits' traps" in report and "| en8 |" in report
+
+
+def test_wording_eval_stops_on_unknown_input(tmp_path):
+    import pytest as _pytest
+    from evals import run_wording_eval
+
+    with _pytest.raises(SystemExit, match="git pull"):
+        run_wording_eval.main(["--dry-run", "--only", "en99", "--out", str(tmp_path / "w")])

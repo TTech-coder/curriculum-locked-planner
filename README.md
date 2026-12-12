@@ -125,7 +125,7 @@ the NCCA or the Department.
 
 ```bash
 pip install -e ".[dev]"
-python -m pytest                                    # 108 tests, offline
+python -m pytest                                    # 109 tests, offline
 python evals/run_wording_eval.py --dry-run          # the with/without flow, scripted outputs
 python evals/run_eval.py --dry-run                  # the model comparison flow, scripted outputs
 python evals/run_safety_check.py --dry-run          # the held-for-review path, scripted outputs
