@@ -49,3 +49,26 @@ def test_real_outcomes_render_and_verify_in_both_languages():
 def test_search_in_irish_ignores_fadas():
     assert "STE3-ENF-3" in [o.id for o in NCCA.search("formhéadú", "ga")]
     assert "STE3-ENF-3" in [o.id for o in NCCA.search("formheadu", "ga")]
+
+
+def test_irish_checker_examples_load_when_pointed_at_the_real_sample(monkeypatch):
+    # Regression: with CURRICULUM_DATA_DIR set to the sample, every Irish plan failed before any API
+    # call because error_pairs.json was looked for in the sample's folder (12 Dec 2026 live run).
+    from locked_planner.curriculum import load_error_pairs
+    monkeypatch.setenv("CURRICULUM_DATA_DIR", str(ROOT / "plugin/data/ncca-ste-stage3"))
+    load_error_pairs.cache_clear()  # the loader caches; make sure this test really reads the files
+    try:
+        assert load_error_pairs()["pairs"]
+    finally:
+        load_error_pairs.cache_clear()
+
+
+def test_irish_plan_runs_end_to_end_on_the_real_sample(monkeypatch):
+    from locked_planner import generate
+    from locked_planner.fake import FakeClient
+    from locked_planner.schema import MeaningCheck
+    monkeypatch.setenv("CURRICULUM_DATA_DIR", str(ROOT / "plugin/data/ncca-ste-stage3"))
+    fc = FakeClient({"PlanSelection": PlanSelection(activities=[Activity(outcome_id="STE3-MAT-1", text="Déanfaidh na páistí ábhair a shórtáil.")]),
+                     "MeaningCheck": MeaningCheck(findings=[])})
+    r = generate("Rang a trí. Ábhair.", "ga", client=fc, curriculum=NCCA)
+    assert r.status == "delivered" and NCCA.official_text("STE3-MAT-1", "ga") in r.document

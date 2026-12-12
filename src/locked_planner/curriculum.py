@@ -96,5 +96,12 @@ def load_curriculum(path: str | None = None) -> Curriculum:
 
 @lru_cache(maxsize=4)
 def load_error_pairs(path: str | None = None) -> dict:
-    p = Path(path) if path else data_dir() / "error_pairs.json"
+    # The error examples belong to the method, not to a curriculum: use the curriculum folder's own
+    # file if it has one, otherwise the shared one in plugin/data.
+    if path:
+        p = Path(path)
+    else:
+        p = data_dir() / "error_pairs.json"
+        if not p.exists():
+            p = DEFAULT_DATA_DIR / "error_pairs.json"
     return json.loads(p.read_text(encoding="utf-8"))
