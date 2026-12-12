@@ -12,7 +12,7 @@
     "attribution": "© National Council for Curriculum and Assessment (NCCA). Reproduced with acknowledgement of the source."
   },
   "extraction": "Text taken by page position from the Stage 3 column (pdfplumber), line-end hyphens and slashes rejoined without a space, competency initials split off. Checks: 12 outcomes in each language, strands match row by row, competency initials pair row by row (AC=SG, AL=FG, CL=CT, C=C, DL=FD, M=M, W=S), page images compared by eye. The text layer is not trusted on its own: a person must check every statement against the printed page before verified_against_print is set to true.",
-  "verified_against_print": false,
+  "verified_against_print": true,
   "languages": [
     "en",
     "ga"
@@ -350,5 +350,6 @@
         "ga": 25
       }
     }
-  ]
+  ],
+  "verification": "Every English and Irish statement checked against the printed specification pages by Ciarán Donnelly, 12 December 2026: all match. See VERIFICATION.md."
 }

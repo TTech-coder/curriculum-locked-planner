@@ -56,8 +56,8 @@ It reports exactly what differs, for example: `'ar feadh seachtaine.' became 'th
 ## What's in it
 
 ```
-data/ncca-ste-stage3/                Real sample: the 12 Stage 3 STE Learning Outcomes, English and Irish,
-                                     with printed page numbers and a print-verification sheet
+plugin/data/ncca-ste-stage3/         Real sample: the 12 Stage 3 STE Learning Outcomes, English and Irish,
+                                     with printed page numbers and a signed print check. The plugin's default
 plugin/                              A Claude Code plugin: a Skill plus an MCP server
   mcp/server.py                      Read-only tools: list, search, get and render outcomes;
                                      check one outcome's wording, or every outcome in a finished plan
@@ -78,7 +78,7 @@ the models.
 
 ## The real curriculum sample
 
-`data/ncca-ste-stage3/` holds the twelve Stage 3 (third and fourth class) Learning Outcomes from the
+`plugin/data/ncca-ste-stage3/` holds the twelve Stage 3 (third and fourth class) Learning Outcomes from the
 Science, Technology and Engineering Education specification, in English and Irish.
 
 They were taken from the published PDFs by page position, not by copying the text, then checked:
@@ -87,8 +87,9 @@ each outcome pairing up across the two languages (AL with FG, CL with CT and so 
 way to prove the English and Irish rows line up.
 
 None of that replaces the printed page. A PDF's text layer can differ from what's printed, and in
-Irish it often does. So the file says `verified_against_print: false` until a person has ticked
-every statement in `VERIFICATION.md` against the print.
+Irish it often does. So I checked all 24 statements against the printed pages myself on 12 December
+2026. They all match, and `VERIFICATION.md` records it. Only then was the file marked
+`verified_against_print: true`.
 
 Source: *Science, Technology, Engineering and Mathematics (STEM) Education Specification for Primary
 and Special Schools* (2025), prepared by the National Council for Curriculum and Assessment (NCCA)
@@ -106,16 +107,17 @@ python evals/run_wording_eval.py --dry-run          # the with/without flow, scr
 python evals/run_eval.py --dry-run                  # the model comparison flow, scripted outputs
 ```
 
-To use the real sample instead of the toy curriculum:
+The tests use the toy curriculum. The plugin uses the real sample. To point the pipeline at the
+real sample too:
 
 ```bash
-export CURRICULUM_DATA_DIR=data/ncca-ste-stage3
+export CURRICULUM_DATA_DIR=plugin/data/ncca-ste-stage3
 ```
 
 With an Anthropic API key (`ANTHROPIC_API_KEY`):
 
 ```bash
-python evals/run_wording_eval.py --data data/ncca-ste-stage3 --models sonnet,haiku --conditions free,locked,recall
+python evals/run_wording_eval.py --data plugin/data/ncca-ste-stage3 --models sonnet,haiku --conditions free,locked,recall
 python evals/run_eval.py --configs sonnet,haiku
 ```
 
@@ -132,8 +134,46 @@ it's the `check_plan_outcomes` step, not the copy and paste, that makes it safe.
 
 ## Results
 
-[LIVE RESULTS GO HERE, with the date and the models: the wording eval first, then the model
-comparison. Report what still fails.]
+### Wording, with and without the lock (12 December 2026)
+
+Claude Sonnet 5.5 and Claude Haiku 5.5, 14 teacher notes (7 English, 7 Irish), the 12 real Stage 3
+outcomes. Every quoted outcome was scored with the wording rule above. Raw results:
+[`evals/results/2026-12-12-wording/`](evals/results/2026-12-12-wording/).
+
+| Condition | What the model had | Exact quotes |
+|---|---|---|
+| free | the official wording in the prompt, and typed it into the plan | 49 of 49 (25 English, 24 Irish) |
+| locked | outcome IDs only; code inserted the wording | 47 of 47 (26 English, 21 Irish) |
+| recall | the official English, asked for the published Irish | 0 of 20 |
+
+Both models gave the same pattern. Every plan was delivered.
+
+What I take from it:
+
+- **With the official wording in front of them, both models copied it exactly, every time.** I didn't
+  expect a clean 49 of 49, and it's worth saying plainly: with short outcomes and one or two per
+  plan, copying from the prompt wasn't where things went wrong.
+- **Without it, they never got the official text.** Asked for the published Irish of an outcome they
+  could read in English, neither model produced a single official statement. Sonnet wrote fluent,
+  plausible Irish that isn't what's printed: "STEM" for ETIM, "comhbhá" for ionbhá, "comhshaol" for
+  timpeallacht. Haiku sent back the English four times. That's the same failure that put wrong Irish
+  into 252 of the 346 outcomes in my July 2026 bank.
+- **So the lock earns its place by removing a dependency, not by beating copy and paste on a good
+  day.** The wording no longer relies on the right text reaching the prompt, on the model choosing to
+  copy it, or on someone checking by eye. The wording check then proves it on every plan.
+
+What this doesn't show: it's a small test (14 notes, one run per setting, 116 quotes), the outcomes
+are short and plans quote few of them, and longer documents quoting many outcomes weren't tested.
+
+One thing I'm still looking at: the "no link" behaviour. Weather isn't in the Stage 3 STE outcomes.
+Sonnet linked nothing to either weather plan, which is what I want. Haiku linked one of its two (Nature
+of STEM, to the Irish weather diary). The Viking notes, which I'd meant as a "nothing fits" trap, got
+links every time, mostly engineering. A model longship arguably *is* an engineering task, so that trap
+was a poor test and I need a better one.
+
+### Model comparison
+
+[TO ADD: the Sonnet against Haiku plan-quality comparison.]
 
 ## Evaluation, and its limits
 

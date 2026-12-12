@@ -1,6 +1,6 @@
 ---
 name: curriculum-locked-plan
-description: Plan a primary science lesson from a teacher's notes, in English or Irish, with curriculum outcomes inserted word for word from the curriculum-locked MCP server and checked before the plan is returned. Use when a teacher asks for a plan, a lesson outline or outcomes for their notes.
+description: Plan a primary science, technology or engineering lesson from a teacher's notes, in English or Irish, with curriculum outcomes inserted word for word from the curriculum-locked MCP server and checked before the plan is returned. Use when a teacher asks for a plan, a lesson outline or outcomes for their notes.
 ---
 
 # Curriculum-locked lesson plan

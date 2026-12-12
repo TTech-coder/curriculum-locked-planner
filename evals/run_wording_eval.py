@@ -186,8 +186,10 @@ def main(argv=None) -> Path:
     lines += ["", "## Read before quoting these numbers", "",
               "- Locked quotes are exact by construction; the useful number is the free condition's miss rate "
               "and the kind of misses, which show what a teacher would otherwise have to catch by eye.",
-              "- The toy curriculum's outcomes are short. Real outcomes are longer and, in Irish, carry more "
-              "fadas and mutations, so expect more misses with real data.",
+              "- Plans quote only one or two outcomes each, and one run per setting is a small sample. Longer "
+              "documents quoting many outcomes are not tested here.",
+              "- Only the locked prompt tells the model it may link no outcome, so compare outcome choices "
+              "between conditions with care; the wording scores are unaffected.",
               "- Count plans not delivered alongside accuracy: a method that delivers less is not better for it."]
     (out / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"Wrote {out}")

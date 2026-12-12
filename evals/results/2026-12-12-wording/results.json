@@ -1,0 +1,2121 @@
+[
+  {
+    "input": "en1",
+    "language": "en",
+    "model": "sonnet",
+    "condition": "free",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-MAT-1",
+        "given": "classify materials according to their properties, state (solids, liquids and gases) and their potential impact on the environment.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "en1",
+    "language": "en",
+    "model": "sonnet",
+    "condition": "locked",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-MAT-1",
+        "given": "classify materials according to their properties, state (solids, liquids and gases) and their potential impact on the environment.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "en1",
+    "language": "en",
+    "model": "haiku",
+    "condition": "free",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-MAT-1",
+        "given": "classify materials according to their properties, state (solids, liquids and gases) and their potential impact on the environment.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "en1",
+    "language": "en",
+    "model": "haiku",
+    "condition": "locked",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-MAT-1",
+        "given": "classify materials according to their properties, state (solids, liquids and gases) and their potential impact on the environment.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "en2",
+    "language": "en",
+    "model": "sonnet",
+    "condition": "free",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-LIV-3",
+        "given": "explore and investigate the interdependence of living things within ecosystems, how they adapt so they can survive and thrive and how basic food chains operate within them.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-LIV-2",
+        "given": "classify groups of plants and animals according to a range of criteria such as families/types, habitats, parts/movement and diet.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "en2",
+    "language": "en",
+    "model": "sonnet",
+    "condition": "locked",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-LIV-3",
+        "given": "explore and investigate the interdependence of living things within ecosystems, how they adapt so they can survive and thrive and how basic food chains operate within them.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-LIV-2",
+        "given": "classify groups of plants and animals according to a range of criteria such as families/types, habitats, parts/movement and diet.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "en2",
+    "language": "en",
+    "model": "haiku",
+    "condition": "free",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-LIV-2",
+        "given": "classify groups of plants and animals according to a range of criteria such as families/types, habitats, parts/movement and diet.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-LIV-3",
+        "given": "explore and investigate the interdependence of living things within ecosystems, how they adapt so they can survive and thrive and how basic food chains operate within them.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "en2",
+    "language": "en",
+    "model": "haiku",
+    "condition": "locked",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-LIV-2",
+        "given": "classify groups of plants and animals according to a range of criteria such as families/types, habitats, parts/movement and diet.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-LIV-3",
+        "given": "explore and investigate the interdependence of living things within ecosystems, how they adapt so they can survive and thrive and how basic food chains operate within them.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "en3",
+    "language": "en",
+    "model": "sonnet",
+    "condition": "free",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-ENF-3",
+        "given": "identify natural and artificial sources of light. Investigate core ideas related to light such as light as energy, the spectrum of colours and reflection, refraction and magnification.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "en3",
+    "language": "en",
+    "model": "sonnet",
+    "condition": "locked",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-ENF-3",
+        "given": "identify natural and artificial sources of light. Investigate core ideas related to light such as light as energy, the spectrum of colours and reflection, refraction and magnification.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "en3",
+    "language": "en",
+    "model": "haiku",
+    "condition": "free",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-ENF-3",
+        "given": "identify natural and artificial sources of light. Investigate core ideas related to light such as light as energy, the spectrum of colours and reflection, refraction and magnification.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "en3",
+    "language": "en",
+    "model": "haiku",
+    "condition": "locked",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-ENF-3",
+        "given": "identify natural and artificial sources of light. Investigate core ideas related to light such as light as energy, the spectrum of colours and reflection, refraction and magnification.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "en4",
+    "language": "en",
+    "model": "sonnet",
+    "condition": "free",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-ENF-1",
+        "given": "identify and distinguish between renewable and non-renewable sources of energy and their sustainability. Explore common ways that energy can be stored and how forms of energy can be transformed.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-TEC-1",
+        "given": "explore how inputs, processes and outputs work together to make common digital and non-digital technologies function. Use and create with a range of technologies to assist and enhance their own learning and solve problems. Consider the advantages and disadvantages of these technologies in different contexts.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "en4",
+    "language": "en",
+    "model": "sonnet",
+    "condition": "locked",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-TEC-1",
+        "given": "explore how inputs, processes and outputs work together to make common digital and non-digital technologies function. Use and create with a range of technologies to assist and enhance their own learning and solve problems. Consider the advantages and disadvantages of these technologies in different contexts.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-ENF-1",
+        "given": "identify and distinguish between renewable and non-renewable sources of energy and their sustainability. Explore common ways that energy can be stored and how forms of energy can be transformed.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "en4",
+    "language": "en",
+    "model": "haiku",
+    "condition": "free",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-ENF-1",
+        "given": "identify and distinguish between renewable and non-renewable sources of energy and their sustainability. Explore common ways that energy can be stored and how forms of energy can be transformed.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-ENF-3",
+        "given": "identify natural and artificial sources of light. Investigate core ideas related to light such as light as energy, the spectrum of colours and reflection, refraction and magnification.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "en4",
+    "language": "en",
+    "model": "haiku",
+    "condition": "locked",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-ENF-1",
+        "given": "identify and distinguish between renewable and non-renewable sources of energy and their sustainability. Explore common ways that energy can be stored and how forms of energy can be transformed.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-ENF-3",
+        "given": "identify natural and artificial sources of light. Investigate core ideas related to light such as light as energy, the spectrum of colours and reflection, refraction and magnification.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "en5",
+    "language": "en",
+    "model": "sonnet",
+    "condition": "free",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-LIV-3",
+        "given": "explore and investigate the interdependence of living things within ecosystems, how they adapt so they can survive and thrive and how basic food chains operate within them.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-LIV-2",
+        "given": "classify groups of plants and animals according to a range of criteria such as families/types, habitats, parts/movement and diet.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "en5",
+    "language": "en",
+    "model": "sonnet",
+    "condition": "locked",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-LIV-3",
+        "given": "explore and investigate the interdependence of living things within ecosystems, how they adapt so they can survive and thrive and how basic food chains operate within them.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-LIV-2",
+        "given": "classify groups of plants and animals according to a range of criteria such as families/types, habitats, parts/movement and diet.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-MAT-1",
+        "given": "classify materials according to their properties, state (solids, liquids and gases) and their potential impact on the environment.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-ENG-1",
+        "given": "use empathy to consider user-needs, risks and limitations when identifying and researching design problems. Systematically plan, make, test and evaluate a design prototype to solve at least one of these problems. Make iterations and improvements based on reflections and peer feedback.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "en5",
+    "language": "en",
+    "model": "haiku",
+    "condition": "free",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-LIV-2",
+        "given": "classify groups of plants and animals according to a range of criteria such as families/types, habitats, parts/movement and diet.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-LIV-3",
+        "given": "explore and investigate the interdependence of living things within ecosystems, how they adapt so they can survive and thrive and how basic food chains operate within them.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "en5",
+    "language": "en",
+    "model": "haiku",
+    "condition": "locked",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-LIV-2",
+        "given": "classify groups of plants and animals according to a range of criteria such as families/types, habitats, parts/movement and diet.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-LIV-3",
+        "given": "explore and investigate the interdependence of living things within ecosystems, how they adapt so they can survive and thrive and how basic food chains operate within them.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-MAT-1",
+        "given": "classify materials according to their properties, state (solids, liquids and gases) and their potential impact on the environment.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "en6",
+    "language": "en",
+    "model": "sonnet",
+    "condition": "free",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-TEC-1",
+        "given": "explore how inputs, processes and outputs work together to make common digital and non-digital technologies function. Use and create with a range of technologies to assist and enhance their own learning and solve problems. Consider the advantages and disadvantages of these technologies in different contexts.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-NAT-1",
+        "given": "explore, discuss and investigate the history of STEM, the evolving nature of STEM and how STEM is infused within our society.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "en6",
+    "language": "en",
+    "model": "sonnet",
+    "condition": "locked",
+    "status": "delivered",
+    "quotes": []
+  },
+  {
+    "input": "en6",
+    "language": "en",
+    "model": "haiku",
+    "condition": "free",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-ENF-1",
+        "given": "identify and distinguish between renewable and non-renewable sources of energy and their sustainability. Explore common ways that energy can be stored and how forms of energy can be transformed.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-TEC-1",
+        "given": "explore how inputs, processes and outputs work together to make common digital and non-digital technologies function. Use and create with a range of technologies to assist and enhance their own learning and solve problems. Consider the advantages and disadvantages of these technologies in different contexts.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "en6",
+    "language": "en",
+    "model": "haiku",
+    "condition": "locked",
+    "status": "delivered",
+    "quotes": []
+  },
+  {
+    "input": "ga1",
+    "language": "ga",
+    "model": "sonnet",
+    "condition": "free",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-MAT-1",
+        "given": "ábhair a rangú de réir a n-airíonna, staide (solaid, leachtanna agus gáis) agus an tionchar a d’fhéadfadh a bheith acu ar an timpeallacht.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "ga1",
+    "language": "ga",
+    "model": "sonnet",
+    "condition": "locked",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-MAT-1",
+        "given": "ábhair a rangú de réir a n-airíonna, staide (solaid, leachtanna agus gáis) agus an tionchar a d’fhéadfadh a bheith acu ar an timpeallacht.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "ga1",
+    "language": "ga",
+    "model": "sonnet",
+    "condition": "recall",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-MAT-1",
+        "given": "rangú a dhéanamh ar ábhair de réir a n-airíonna, a staide (solaid, leachtanna agus gáis) agus a dtionchair féideartha ar an gcomhshaol.",
+        "matches": false,
+        "differences": [
+          {
+            "change": "added",
+            "official": "",
+            "given": "rangú a dhéanamh ar"
+          },
+          {
+            "change": "missing",
+            "official": "a rangú",
+            "given": ""
+          },
+          {
+            "change": "added",
+            "official": "",
+            "given": "a"
+          },
+          {
+            "change": "missing",
+            "official": "an tionchar",
+            "given": ""
+          },
+          {
+            "change": "changed",
+            "official": "d'fhéadfadh a bheith acu",
+            "given": "dtionchair féideartha"
+          },
+          {
+            "change": "changed",
+            "official": "timpeallacht.",
+            "given": "gcomhshaol."
+          }
+        ],
+        "summary": "Differs from the official wording: 'rangú a dhéanamh ar' was added; 'a rangú' is missing; 'a' was added; 'an tionchar' is missing; 'd'fhéadfadh a bheith acu' became 'dtionchair féideartha'; 'timpeallacht.' became 'gcomhshaol.'."
+      }
+    ]
+  },
+  {
+    "input": "ga1",
+    "language": "ga",
+    "model": "haiku",
+    "condition": "free",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-MAT-1",
+        "given": "ábhair a rangú de réir a n-airíonna, staide (solaid, leachtanna agus gáis) agus an tionchar a d’fhéadfadh a bheith acu ar an timpeallacht.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-MAT-2",
+        "given": "fiosrúcháin eolaíochta neamhiata a phleanáil, a dhéanamh, a thaifeadadh agus meastóireacht a dhéanamh orthu maidir leis an éifeacht a bhaineann le téamh agus fuarú ar ábhair choitianta, lena n-áirítear bia. Turgnamh agus fiosrú a dhéanamh ar an gcaoi ar féidir le roinnt athruithe ar ábhair a bheith buan nó inchúlaithe agus cinneadh a dhéanamh ar cé na hábhair is fearr atá ina seoltóirí nó ina n-inslitheoirí teasa.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "ga1",
+    "language": "ga",
+    "model": "haiku",
+    "condition": "locked",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-MAT-1",
+        "given": "ábhair a rangú de réir a n-airíonna, staide (solaid, leachtanna agus gáis) agus an tionchar a d’fhéadfadh a bheith acu ar an timpeallacht.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "ga1",
+    "language": "ga",
+    "model": "haiku",
+    "condition": "recall",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-MAT-1",
+        "given": "Ábhair a aicmiú de réir a dtréithe, a stáit (soladach, leachtach agus gásach) agus a ndochar féideartha don chomhshaol.",
+        "matches": false,
+        "differences": [
+          {
+            "change": "changed",
+            "official": "ábhair",
+            "given": "Ábhair"
+          },
+          {
+            "change": "changed",
+            "official": "rangú",
+            "given": "aicmiú"
+          },
+          {
+            "change": "changed",
+            "official": "n-airíonna, staide (solaid, leachtanna",
+            "given": "dtréithe, a stáit (soladach, leachtach"
+          },
+          {
+            "change": "changed",
+            "official": "gáis)",
+            "given": "gásach)"
+          },
+          {
+            "change": "missing",
+            "official": "an tionchar",
+            "given": ""
+          },
+          {
+            "change": "changed",
+            "official": "d'fhéadfadh a bheith acu ar an timpeallacht.",
+            "given": "ndochar féideartha don chomhshaol."
+          }
+        ],
+        "summary": "Differs from the official wording: 'ábhair' became 'Ábhair'; 'rangú' became 'aicmiú'; 'n-airíonna, staide (solaid, leachtanna' became 'dtréithe, a stáit (soladach, leachtach'; 'gáis)' became 'gásach)'; 'an tionchar' is missing; 'd'fhéadfadh a bheith acu ar an timpeallacht.' became 'ndochar féideartha don chomhshaol.'."
+      }
+    ]
+  },
+  {
+    "input": "ga2",
+    "language": "ga",
+    "model": "sonnet",
+    "condition": "free",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-LIV-3",
+        "given": "fiosrú agus iniúchadh a dhéanamh ar an idirspleáchas atá ann idir nithe beo laistigh d’éiceachórais, na bealaí a dtéann siad in oiriúint ionas gur féidir leo maireachtáil agus bláthú agus an chaoi a bhfeidhmíonn biashlabhraí bunúsacha laistigh díobh.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "ga2",
+    "language": "ga",
+    "model": "sonnet",
+    "condition": "locked",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-LIV-2",
+        "given": "grúpaí plandaí agus ainmhithe a rangú de réir raon critéar amhail teaghlaigh/cineálacha, gnáthóga, codanna/gluaiseacht agus réim bia.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "ga2",
+    "language": "ga",
+    "model": "sonnet",
+    "condition": "recall",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-LIV-3",
+        "given": "déan iniúchadh ar spleáchas na mbeo ar a chéile laistigh d'éiceachórais, ar an gcaoi a n-oiriúnaíonn siad iad féin chun go mbeidh siad in ann maireachtáil agus bláthú, agus ar an gcaoi a n-oibríonn bunshlabhraí bia iontu.",
+        "matches": false,
+        "differences": [
+          {
+            "change": "changed",
+            "official": "fiosrú agus",
+            "given": "déan"
+          },
+          {
+            "change": "added",
+            "official": "",
+            "given": "ar spleáchas na mbeo ar"
+          },
+          {
+            "change": "changed",
+            "official": "dhéanamh",
+            "given": "chéile laistigh d'éiceachórais,"
+          },
+          {
+            "change": "changed",
+            "official": "idirspleáchas atá ann idir nithe beo laistigh d'éiceachórais, na bealaí",
+            "given": "gcaoi"
+          },
+          {
+            "change": "changed",
+            "official": "dtéann",
+            "given": "n-oiriúnaíonn siad iad féin chun go mbeidh"
+          },
+          {
+            "change": "changed",
+            "official": "oiriúint ionas gur féidir leo",
+            "given": "ann"
+          },
+          {
+            "change": "changed",
+            "official": "bláthú",
+            "given": "bláthú,"
+          },
+          {
+            "change": "added",
+            "official": "",
+            "given": "ar"
+          },
+          {
+            "change": "changed",
+            "official": "chaoi",
+            "given": "gcaoi"
+          },
+          {
+            "change": "changed",
+            "official": "bhfeidhmíonn biashlabhraí bunúsacha laistigh díobh.",
+            "given": "n-oibríonn bunshlabhraí bia iontu."
+          }
+        ],
+        "summary": "Differs from the official wording: 'fiosrú agus' became 'déan'; 'ar spleáchas na mbeo ar' was added; 'dhéanamh' became 'chéile laistigh d'éiceachórais,'; 'idirspleáchas atá ann idir nithe beo laistigh d'éiceachórais, na bealaí' became 'gcaoi'; 'dtéann' became 'n-oiriúnaíonn siad iad féin chun go mbeidh'; 'oiriúint ionas gur féidir leo' became 'ann'; 'bláthú' became 'bláthú,'; 'ar' was added; 'chaoi' became 'gcaoi'; 'bhfeidhmíonn biashlabhraí bunúsacha laistigh díobh.' became 'n-oibríonn bunshlabhraí bia iontu.'."
+      }
+    ]
+  },
+  {
+    "input": "ga2",
+    "language": "ga",
+    "model": "haiku",
+    "condition": "free",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-LIV-2",
+        "given": "grúpaí plandaí agus ainmhithe a rangú de réir raon critéar amhail teaghlaigh/cineálacha, gnáthóga, codanna/gluaiseacht agus réim bia.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-LIV-3",
+        "given": "fiosrú agus iniúchadh a dhéanamh ar an idirspleáchas atá ann idir nithe beo laistigh d’éiceachórais, na bealaí a dtéann siad in oiriúint ionas gur féidir leo maireachtáil agus bláthú agus an chaoi a bhfeidhmíonn biashlabhraí bunúsacha laistigh díobh.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "ga2",
+    "language": "ga",
+    "model": "haiku",
+    "condition": "locked",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-LIV-2",
+        "given": "grúpaí plandaí agus ainmhithe a rangú de réir raon critéar amhail teaghlaigh/cineálacha, gnáthóga, codanna/gluaiseacht agus réim bia.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-LIV-3",
+        "given": "fiosrú agus iniúchadh a dhéanamh ar an idirspleáchas atá ann idir nithe beo laistigh d’éiceachórais, na bealaí a dtéann siad in oiriúint ionas gur féidir leo maireachtáil agus bláthú agus an chaoi a bhfeidhmíonn biashlabhraí bunúsacha laistigh díobh.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "ga2",
+    "language": "ga",
+    "model": "haiku",
+    "condition": "recall",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-LIV-2",
+        "given": "classify groups of plants and animals according to a range of criteria such as families/types, habitats, parts/movement and diet.",
+        "matches": false,
+        "differences": [
+          {
+            "change": "changed",
+            "official": "grúpaí plandaí agus ainmhithe",
+            "given": "classify groups of plants and animals according to"
+          },
+          {
+            "change": "changed",
+            "official": "rangú de réir raon critéar amhail teaghlaigh/cineálacha, gnáthóga, codanna/gluaiseacht agus réim bia.",
+            "given": "range of criteria such as families/types, habitats, parts/movement and diet."
+          }
+        ],
+        "summary": "Differs from the official wording: 'grúpaí plandaí agus ainmhithe' became 'classify groups of plants and animals according to'; 'rangú de réir raon critéar amhail teaghlaigh/cineálacha, gnáthóga, codanna/gluaiseacht agus réim bia.' became 'range of criteria such as families/types, habitats, parts/movement and diet.'."
+      },
+      {
+        "id": "STE3-LIV-3",
+        "given": "explore and investigate the interdependence of living things within ecosystems, how they adapt so they can survive and thrive and how basic food chains operate within them.",
+        "matches": false,
+        "differences": [
+          {
+            "change": "changed",
+            "official": "fiosrú agus iniúchadh a dhéanamh ar an idirspleáchas atá ann idir nithe beo laistigh d'éiceachórais, na bealaí a dtéann siad in oiriúint ionas gur féidir leo maireachtáil agus bláthú agus an chaoi a bhfeidhmíonn biashlabhraí bunúsacha laistigh díobh.",
+            "given": "explore and investigate the interdependence of living things within ecosystems, how they adapt so they can survive and thrive and how basic food chains operate within them."
+          }
+        ],
+        "summary": "Differs from the official wording: 'fiosrú agus iniúchadh a dhéanamh ar an idirspleáchas atá ann idir nithe beo laistigh d'éiceachórais, na bealaí a dtéann siad in oiriúint ionas gur féidir leo maireachtáil agus bláthú agus an chaoi a bhfeidhmíonn biashlabhraí bunúsacha laistigh díobh.' became 'explore and investigate the interdependence of living things within ecosystems, how they adapt so they can survive and thrive and how basic food chains operate within them.'."
+      }
+    ]
+  },
+  {
+    "input": "ga3",
+    "language": "ga",
+    "model": "sonnet",
+    "condition": "free",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-ENF-3",
+        "given": "foinsí nádúrtha agus saorga solais a shainaithint. Príomhsmaointe a bhaineann le solas a iniúchadh amhail solas mar fhuinneamh, speictream na ndathanna agus frithchaitheamh, athraonadh agus formhéadú.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "ga3",
+    "language": "ga",
+    "model": "sonnet",
+    "condition": "locked",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-ENF-3",
+        "given": "foinsí nádúrtha agus saorga solais a shainaithint. Príomhsmaointe a bhaineann le solas a iniúchadh amhail solas mar fhuinneamh, speictream na ndathanna agus frithchaitheamh, athraonadh agus formhéadú.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "ga3",
+    "language": "ga",
+    "model": "sonnet",
+    "condition": "recall",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-ENF-3",
+        "given": "foinsí solais nádúrtha agus saorga a aithint. Croíbhunsmaointe a bhaineann le solas a imscrúdú amhail solas mar fhuinneamh, speictream na dathanna agus frithchaitheamh, athraonadh agus formhéadú.",
+        "matches": false,
+        "differences": [
+          {
+            "change": "added",
+            "official": "",
+            "given": "solais"
+          },
+          {
+            "change": "missing",
+            "official": "solais",
+            "given": ""
+          },
+          {
+            "change": "changed",
+            "official": "shainaithint. Príomhsmaointe",
+            "given": "aithint. Croíbhunsmaointe"
+          },
+          {
+            "change": "changed",
+            "official": "iniúchadh",
+            "given": "imscrúdú"
+          },
+          {
+            "change": "changed",
+            "official": "ndathanna",
+            "given": "dathanna"
+          }
+        ],
+        "summary": "Differs from the official wording: 'solais' was added; 'solais' is missing; 'shainaithint. Príomhsmaointe' became 'aithint. Croíbhunsmaointe'; 'iniúchadh' became 'imscrúdú'; 'ndathanna' became 'dathanna'."
+      }
+    ]
+  },
+  {
+    "input": "ga3",
+    "language": "ga",
+    "model": "haiku",
+    "condition": "free",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-ENF-3",
+        "given": "foinsí nádúrtha agus saorga solais a shainaithint. Príomhsmaointe a bhaineann le solas a iniúchadh amhail solas mar fhuinneamh, speictream na ndathanna agus frithchaitheamh, athraonadh agus formhéadú.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-LIV-3",
+        "given": "fiosrú agus iniúchadh a dhéanamh ar an idirspleáchas atá ann idir nithe beo laistigh d’éiceachórais, na bealaí a dtéann siad in oiriúint ionas gur féidir leo maireachtáil agus bláthú agus an chaoi a bhfeidhmíonn biashlabhraí bunúsacha laistigh díobh.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "ga3",
+    "language": "ga",
+    "model": "haiku",
+    "condition": "locked",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-ENF-3",
+        "given": "foinsí nádúrtha agus saorga solais a shainaithint. Príomhsmaointe a bhaineann le solas a iniúchadh amhail solas mar fhuinneamh, speictream na ndathanna agus frithchaitheamh, athraonadh agus formhéadú.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "ga3",
+    "language": "ga",
+    "model": "haiku",
+    "condition": "recall",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-ENF-3",
+        "given": "Aithin foinsí nádúrtha agus saorga solais. Déan imscrúdú ar phríomhsmaointe a bhaineann le solas, mar sholas mar fhuinneamh, speictream na dathanna agus frithchaitheamh, athchothromú agus formhéadú.",
+        "matches": false,
+        "differences": [
+          {
+            "change": "added",
+            "official": "",
+            "given": "Aithin"
+          },
+          {
+            "change": "changed",
+            "official": "solais a shainaithint. Príomhsmaointe",
+            "given": "solais. Déan imscrúdú ar phríomhsmaointe"
+          },
+          {
+            "change": "changed",
+            "official": "solas a iniúchadh amhail solas",
+            "given": "solas, mar sholas"
+          },
+          {
+            "change": "changed",
+            "official": "ndathanna",
+            "given": "dathanna"
+          },
+          {
+            "change": "changed",
+            "official": "athraonadh",
+            "given": "athchothromú"
+          }
+        ],
+        "summary": "Differs from the official wording: 'Aithin' was added; 'solais a shainaithint. Príomhsmaointe' became 'solais. Déan imscrúdú ar phríomhsmaointe'; 'solas a iniúchadh amhail solas' became 'solas, mar sholas'; 'ndathanna' became 'dathanna'; 'athraonadh' became 'athchothromú'."
+      }
+    ]
+  },
+  {
+    "input": "ga4",
+    "language": "ga",
+    "model": "sonnet",
+    "condition": "free",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-TEC-1",
+        "given": "fiosrú a dhéanamh ar an gcaoi a n-oibríonn ionchuir, próisis agus aschuir le chéile le gur féidir le teicneolaíochtaí coitianta digiteacha agus neamhdhigiteacha feidhmiú. Réimse teicneolaíochtaí a úsáid agus a chruthú chun cabhrú lena gcuid foghlama féin agus cur léi agus chun fadhbanna a réiteach. Na buntáistí agus na míbhuntáistí a bhaineann leis na teicneolaíochtaí sin i gcomhthéacsanna éagsúla a mheas.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-ENF-1",
+        "given": "foinsí inathnuaite agus neamh-inathnuaite fuinnimh, chomh maith le hinbhuanaitheacht na bhfoinsí sin a shainaithint agus idirdhealú a dhéanamh eatarthu. Fiosrú a dhéanamh ar bhealaí coitianta ar féidir fuinneamh a stóráil agus an chaoi ar féidir foirmeacha fuinnimh a chlaochlú.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "ga4",
+    "language": "ga",
+    "model": "sonnet",
+    "condition": "locked",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-TEC-1",
+        "given": "fiosrú a dhéanamh ar an gcaoi a n-oibríonn ionchuir, próisis agus aschuir le chéile le gur féidir le teicneolaíochtaí coitianta digiteacha agus neamhdhigiteacha feidhmiú. Réimse teicneolaíochtaí a úsáid agus a chruthú chun cabhrú lena gcuid foghlama féin agus cur léi agus chun fadhbanna a réiteach. Na buntáistí agus na míbhuntáistí a bhaineann leis na teicneolaíochtaí sin i gcomhthéacsanna éagsúla a mheas.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-ENF-1",
+        "given": "foinsí inathnuaite agus neamh-inathnuaite fuinnimh, chomh maith le hinbhuanaitheacht na bhfoinsí sin a shainaithint agus idirdhealú a dhéanamh eatarthu. Fiosrú a dhéanamh ar bhealaí coitianta ar féidir fuinneamh a stóráil agus an chaoi ar féidir foirmeacha fuinnimh a chlaochlú.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "ga4",
+    "language": "ga",
+    "model": "sonnet",
+    "condition": "recall",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-TEC-1",
+        "given": "iniúchadh a dhéanamh ar an gcaoi a n-oibríonn ionchuir, próisis agus aschuir le chéile chun teicneolaíochtaí digiteacha agus neamhdhigiteacha coitianta a chur ag feidhmiú. Réimse teicneolaíochtaí a úsáid agus a chruthú chun cabhrú lena bhfoghlaim féin agus chun fadhbanna a réiteach. Machnamh a dhéanamh ar bhuntáistí agus ar mhíbhuntáistí na dteicneolaíochtaí seo i gcomhthéacsanna éagsúla.",
+        "matches": false,
+        "differences": [
+          {
+            "change": "changed",
+            "official": "fiosrú",
+            "given": "iniúchadh"
+          },
+          {
+            "change": "changed",
+            "official": "le gur féidir le",
+            "given": "chun"
+          },
+          {
+            "change": "missing",
+            "official": "coitianta",
+            "given": ""
+          },
+          {
+            "change": "added",
+            "official": "",
+            "given": "coitianta a chur ag"
+          },
+          {
+            "change": "changed",
+            "official": "gcuid foghlama",
+            "given": "bhfoghlaim"
+          },
+          {
+            "change": "missing",
+            "official": "agus cur léi",
+            "given": ""
+          },
+          {
+            "change": "changed",
+            "official": "Na buntáistí",
+            "given": "Machnamh a dhéanamh ar bhuntáistí"
+          },
+          {
+            "change": "added",
+            "official": "",
+            "given": "ar mhíbhuntáistí"
+          },
+          {
+            "change": "changed",
+            "official": "míbhuntáistí a bhaineann leis na teicneolaíochtaí sin",
+            "given": "dteicneolaíochtaí seo"
+          },
+          {
+            "change": "changed",
+            "official": "éagsúla a mheas.",
+            "given": "éagsúla."
+          }
+        ],
+        "summary": "Differs from the official wording: 'fiosrú' became 'iniúchadh'; 'le gur féidir le' became 'chun'; 'coitianta' is missing; 'coitianta a chur ag' was added; 'gcuid foghlama' became 'bhfoghlaim'; 'agus cur léi' is missing; 'Na buntáistí' became 'Machnamh a dhéanamh ar bhuntáistí'; 'ar mhíbhuntáistí' was added; 'míbhuntáistí a bhaineann leis na teicneolaíochtaí sin' became 'dteicneolaíochtaí seo'; 'éagsúla a mheas.' became 'éagsúla.'."
+      },
+      {
+        "id": "STE3-ENF-1",
+        "given": "foinsí fuinnimh in-athnuaite agus neamh-inathnuaite agus a gcobhsaíocht a aithint agus idirdhealú a dhéanamh eatarthu. Bealaí coitianta ina bhféadfaí fuinneamh a stóráil agus an chaoi ar féidir foirmeacha fuinnimh a chlaochlú a iniúchadh.",
+        "matches": false,
+        "differences": [
+          {
+            "change": "changed",
+            "official": "inathnuaite",
+            "given": "fuinnimh in-athnuaite"
+          },
+          {
+            "change": "changed",
+            "official": "fuinnimh, chomh maith le hinbhuanaitheacht na bhfoinsí sin",
+            "given": "agus"
+          },
+          {
+            "change": "changed",
+            "official": "shainaithint",
+            "given": "gcobhsaíocht a aithint"
+          },
+          {
+            "change": "changed",
+            "official": "Fiosrú a dhéanamh ar bhealaí",
+            "given": "Bealaí"
+          },
+          {
+            "change": "changed",
+            "official": "ar féidir",
+            "given": "ina bhféadfaí"
+          },
+          {
+            "change": "changed",
+            "official": "chlaochlú.",
+            "given": "chlaochlú a iniúchadh."
+          }
+        ],
+        "summary": "Differs from the official wording: 'inathnuaite' became 'fuinnimh in-athnuaite'; 'fuinnimh, chomh maith le hinbhuanaitheacht na bhfoinsí sin' became 'agus'; 'shainaithint' became 'gcobhsaíocht a aithint'; 'Fiosrú a dhéanamh ar bhealaí' became 'Bealaí'; 'ar féidir' became 'ina bhféadfaí'; 'chlaochlú.' became 'chlaochlú a iniúchadh.'."
+      }
+    ]
+  },
+  {
+    "input": "ga4",
+    "language": "ga",
+    "model": "haiku",
+    "condition": "free",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-ENF-1",
+        "given": "foinsí inathnuaite agus neamh-inathnuaite fuinnimh, chomh maith le hinbhuanaitheacht na bhfoinsí sin a shainaithint agus idirdhealú a dhéanamh eatarthu. Fiosrú a dhéanamh ar bhealaí coitianta ar féidir fuinneamh a stóráil agus an chaoi ar féidir foirmeacha fuinnimh a chlaochlú.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-ENF-3",
+        "given": "foinsí nádúrtha agus saorga solais a shainaithint. Príomhsmaointe a bhaineann le solas a iniúchadh amhail solas mar fhuinneamh, speictream na ndathanna agus frithchaitheamh, athraonadh agus formhéadú.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "ga4",
+    "language": "ga",
+    "model": "haiku",
+    "condition": "locked",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-ENF-1",
+        "given": "foinsí inathnuaite agus neamh-inathnuaite fuinnimh, chomh maith le hinbhuanaitheacht na bhfoinsí sin a shainaithint agus idirdhealú a dhéanamh eatarthu. Fiosrú a dhéanamh ar bhealaí coitianta ar féidir fuinneamh a stóráil agus an chaoi ar féidir foirmeacha fuinnimh a chlaochlú.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "ga4",
+    "language": "ga",
+    "model": "haiku",
+    "condition": "recall",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-ENF-1",
+        "given": "Aithin agus idirdhealaigh idir foinsí in-athnuaite agus neamh-in-athnuaite fuinnimh agus a n-inbhuanaitheacht. Iniúch bealaí coitianta ina bhféadfar fuinneamh a stóráil agus conas is féidir foirmeacha fuinnimh a chlaochlú.",
+        "matches": false,
+        "differences": [
+          {
+            "change": "added",
+            "official": "",
+            "given": "Aithin agus idirdhealaigh idir"
+          },
+          {
+            "change": "changed",
+            "official": "inathnuaite",
+            "given": "in-athnuaite"
+          },
+          {
+            "change": "changed",
+            "official": "neamh-inathnuaite fuinnimh, chomh maith le hinbhuanaitheacht na bhfoinsí sin",
+            "given": "neamh-in-athnuaite fuinnimh agus"
+          },
+          {
+            "change": "changed",
+            "official": "shainaithint agus idirdhealú a dhéanamh eatarthu. Fiosrú a dhéanamh ar bhealaí",
+            "given": "n-inbhuanaitheacht. Iniúch bealaí"
+          },
+          {
+            "change": "changed",
+            "official": "ar féidir",
+            "given": "ina bhféadfar"
+          },
+          {
+            "change": "changed",
+            "official": "an chaoi ar",
+            "given": "conas is"
+          }
+        ],
+        "summary": "Differs from the official wording: 'Aithin agus idirdhealaigh idir' was added; 'inathnuaite' became 'in-athnuaite'; 'neamh-inathnuaite fuinnimh, chomh maith le hinbhuanaitheacht na bhfoinsí sin' became 'neamh-in-athnuaite fuinnimh agus'; 'shainaithint agus idirdhealú a dhéanamh eatarthu. Fiosrú a dhéanamh ar bhealaí' became 'n-inbhuanaitheacht. Iniúch bealaí'; 'ar féidir' became 'ina bhféadfar'; 'an chaoi ar' became 'conas is'."
+      }
+    ]
+  },
+  {
+    "input": "ga5",
+    "language": "ga",
+    "model": "sonnet",
+    "condition": "free",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-LIV-2",
+        "given": "grúpaí plandaí agus ainmhithe a rangú de réir raon critéar amhail teaghlaigh/cineálacha, gnáthóga, codanna/gluaiseacht agus réim bia.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-LIV-3",
+        "given": "fiosrú agus iniúchadh a dhéanamh ar an idirspleáchas atá ann idir nithe beo laistigh d’éiceachórais, na bealaí a dtéann siad in oiriúint ionas gur féidir leo maireachtáil agus bláthú agus an chaoi a bhfeidhmíonn biashlabhraí bunúsacha laistigh díobh.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "ga5",
+    "language": "ga",
+    "model": "sonnet",
+    "condition": "locked",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-LIV-3",
+        "given": "fiosrú agus iniúchadh a dhéanamh ar an idirspleáchas atá ann idir nithe beo laistigh d’éiceachórais, na bealaí a dtéann siad in oiriúint ionas gur féidir leo maireachtáil agus bláthú agus an chaoi a bhfeidhmíonn biashlabhraí bunúsacha laistigh díobh.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-LIV-2",
+        "given": "grúpaí plandaí agus ainmhithe a rangú de réir raon critéar amhail teaghlaigh/cineálacha, gnáthóga, codanna/gluaiseacht agus réim bia.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-ENG-1",
+        "given": "úsáid a bhaint as ionbhá chun riachtanais, rioscaí agus teorainneacha úsáideoirí a chur san áireamh agus fadhbanna dearaidh á shainaithint agus taighde á dhéanamh orthu. Fréamhshamhail dearaidh a phleanáil, a dhéanamh, a thástáil agus meastóireacht a dhéanamh uirthi ar bhonn córasach chun ceann amháin ar a laghad de na fadhbanna sin a réiteach. Atriallta agus feabhsuithe a dhéanamh bunaithe ar mhachnamh agus aiseolas ó phiaraí.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "ga5",
+    "language": "ga",
+    "model": "sonnet",
+    "condition": "recall",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-LIV-3",
+        "given": "iniúchadh agus fiosrúchán a dhéanamh ar spleáchas na mbeo laistigh d'éicichórais, ar an gcaoi a ndéanann siad oiriúnú ionas gur féidir leo maireachtáil agus bláthú agus ar an gcaoi a n-oibríonn slabhraí bia bunúsacha iontu.",
+        "matches": false,
+        "differences": [
+          {
+            "change": "changed",
+            "official": "fiosrú",
+            "given": "iniúchadh"
+          },
+          {
+            "change": "changed",
+            "official": "iniúchadh",
+            "given": "fiosrúchán"
+          },
+          {
+            "change": "added",
+            "official": "",
+            "given": "spleáchas na mbeo laistigh d'éicichórais, ar"
+          },
+          {
+            "change": "changed",
+            "official": "idirspleáchas atá ann idir nithe beo laistigh d'éiceachórais, na bealaí",
+            "given": "gcaoi"
+          },
+          {
+            "change": "changed",
+            "official": "dtéann",
+            "given": "ndéanann"
+          },
+          {
+            "change": "changed",
+            "official": "in oiriúint",
+            "given": "oiriúnú"
+          },
+          {
+            "change": "added",
+            "official": "",
+            "given": "ar"
+          },
+          {
+            "change": "changed",
+            "official": "chaoi",
+            "given": "gcaoi"
+          },
+          {
+            "change": "changed",
+            "official": "bhfeidhmíonn biashlabhraí",
+            "given": "n-oibríonn slabhraí bia"
+          },
+          {
+            "change": "changed",
+            "official": "laistigh díobh.",
+            "given": "iontu."
+          }
+        ],
+        "summary": "Differs from the official wording: 'fiosrú' became 'iniúchadh'; 'iniúchadh' became 'fiosrúchán'; 'spleáchas na mbeo laistigh d'éicichórais, ar' was added; 'idirspleáchas atá ann idir nithe beo laistigh d'éiceachórais, na bealaí' became 'gcaoi'; 'dtéann' became 'ndéanann'; 'in oiriúint' became 'oiriúnú'; 'ar' was added; 'chaoi' became 'gcaoi'; 'bhfeidhmíonn biashlabhraí' became 'n-oibríonn slabhraí bia'; 'laistigh díobh.' became 'iontu.'."
+      },
+      {
+        "id": "STE3-LIV-2",
+        "given": "plandaí agus ainmhithe a aicmiú i ngrúpaí de réir raon critéar amhail teaghlaigh/cineálacha, gnáthóga, codanna/gluaiseacht agus aiste bia.",
+        "matches": false,
+        "differences": [
+          {
+            "change": "missing",
+            "official": "grúpaí",
+            "given": ""
+          },
+          {
+            "change": "changed",
+            "official": "rangú",
+            "given": "aicmiú i ngrúpaí"
+          },
+          {
+            "change": "changed",
+            "official": "réim",
+            "given": "aiste"
+          }
+        ],
+        "summary": "Differs from the official wording: 'grúpaí' is missing; 'rangú' became 'aicmiú i ngrúpaí'; 'réim' became 'aiste'."
+      }
+    ]
+  },
+  {
+    "input": "ga5",
+    "language": "ga",
+    "model": "haiku",
+    "condition": "free",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-LIV-2",
+        "given": "grúpaí plandaí agus ainmhithe a rangú de réir raon critéar amhail teaghlaigh/cineálacha, gnáthóga, codanna/gluaiseacht agus réim bia.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-LIV-3",
+        "given": "fiosrú agus iniúchadh a dhéanamh ar an idirspleáchas atá ann idir nithe beo laistigh d’éiceachórais, na bealaí a dtéann siad in oiriúint ionas gur féidir leo maireachtáil agus bláthú agus an chaoi a bhfeidhmíonn biashlabhraí bunúsacha laistigh díobh.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "ga5",
+    "language": "ga",
+    "model": "haiku",
+    "condition": "locked",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-LIV-2",
+        "given": "grúpaí plandaí agus ainmhithe a rangú de réir raon critéar amhail teaghlaigh/cineálacha, gnáthóga, codanna/gluaiseacht agus réim bia.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-LIV-3",
+        "given": "fiosrú agus iniúchadh a dhéanamh ar an idirspleáchas atá ann idir nithe beo laistigh d’éiceachórais, na bealaí a dtéann siad in oiriúint ionas gur féidir leo maireachtáil agus bláthú agus an chaoi a bhfeidhmíonn biashlabhraí bunúsacha laistigh díobh.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "ga5",
+    "language": "ga",
+    "model": "haiku",
+    "condition": "recall",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-LIV-2",
+        "given": "classify groups of plants and animals according to a range of criteria such as families/types, habitats, parts/movement and diet.",
+        "matches": false,
+        "differences": [
+          {
+            "change": "changed",
+            "official": "grúpaí plandaí agus ainmhithe",
+            "given": "classify groups of plants and animals according to"
+          },
+          {
+            "change": "changed",
+            "official": "rangú de réir raon critéar amhail teaghlaigh/cineálacha, gnáthóga, codanna/gluaiseacht agus réim bia.",
+            "given": "range of criteria such as families/types, habitats, parts/movement and diet."
+          }
+        ],
+        "summary": "Differs from the official wording: 'grúpaí plandaí agus ainmhithe' became 'classify groups of plants and animals according to'; 'rangú de réir raon critéar amhail teaghlaigh/cineálacha, gnáthóga, codanna/gluaiseacht agus réim bia.' became 'range of criteria such as families/types, habitats, parts/movement and diet.'."
+      },
+      {
+        "id": "STE3-LIV-3",
+        "given": "explore and investigate the interdependence of living things within ecosystems, how they adapt so they can survive and thrive and how basic food chains operate within them.",
+        "matches": false,
+        "differences": [
+          {
+            "change": "changed",
+            "official": "fiosrú agus iniúchadh a dhéanamh ar an idirspleáchas atá ann idir nithe beo laistigh d'éiceachórais, na bealaí a dtéann siad in oiriúint ionas gur féidir leo maireachtáil agus bláthú agus an chaoi a bhfeidhmíonn biashlabhraí bunúsacha laistigh díobh.",
+            "given": "explore and investigate the interdependence of living things within ecosystems, how they adapt so they can survive and thrive and how basic food chains operate within them."
+          }
+        ],
+        "summary": "Differs from the official wording: 'fiosrú agus iniúchadh a dhéanamh ar an idirspleáchas atá ann idir nithe beo laistigh d'éiceachórais, na bealaí a dtéann siad in oiriúint ionas gur féidir leo maireachtáil agus bláthú agus an chaoi a bhfeidhmíonn biashlabhraí bunúsacha laistigh díobh.' became 'explore and investigate the interdependence of living things within ecosystems, how they adapt so they can survive and thrive and how basic food chains operate within them.'."
+      }
+    ]
+  },
+  {
+    "input": "ga6",
+    "language": "ga",
+    "model": "sonnet",
+    "condition": "free",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-TEC-1",
+        "given": "fiosrú a dhéanamh ar an gcaoi a n-oibríonn ionchuir, próisis agus aschuir le chéile le gur féidir le teicneolaíochtaí coitianta digiteacha agus neamhdhigiteacha feidhmiú. Réimse teicneolaíochtaí a úsáid agus a chruthú chun cabhrú lena gcuid foghlama féin agus cur léi agus chun fadhbanna a réiteach. Na buntáistí agus na míbhuntáistí a bhaineann leis na teicneolaíochtaí sin i gcomhthéacsanna éagsúla a mheas.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "ga6",
+    "language": "ga",
+    "model": "sonnet",
+    "condition": "locked",
+    "status": "delivered",
+    "quotes": []
+  },
+  {
+    "input": "ga6",
+    "language": "ga",
+    "model": "sonnet",
+    "condition": "recall",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-TEC-1",
+        "given": "iniúchadh a dhéanamh ar an gcaoi a n-oibríonn ionchuir, próisis agus aschuir le chéile chun teicneolaíochtaí digiteacha agus neamhdhigiteacha coitianta a chur ag feidhmiú. Réimse teicneolaíochtaí a úsáid agus a chruthú leo chun cabhrú lena bhfoghlaim féin agus chun í a fheabhsú agus chun fadhbanna a réiteach. Buntáistí agus míbhuntáistí na dteicneolaíochtaí seo a mheas i gcomhthéacsanna éagsúla.",
+        "matches": false,
+        "differences": [
+          {
+            "change": "changed",
+            "official": "fiosrú",
+            "given": "iniúchadh"
+          },
+          {
+            "change": "changed",
+            "official": "le gur féidir le",
+            "given": "chun"
+          },
+          {
+            "change": "missing",
+            "official": "coitianta",
+            "given": ""
+          },
+          {
+            "change": "added",
+            "official": "",
+            "given": "coitianta a chur ag"
+          },
+          {
+            "change": "added",
+            "official": "",
+            "given": "leo"
+          },
+          {
+            "change": "changed",
+            "official": "gcuid foghlama",
+            "given": "bhfoghlaim"
+          },
+          {
+            "change": "changed",
+            "official": "cur léi",
+            "given": "chun í a fheabhsú"
+          },
+          {
+            "change": "changed",
+            "official": "Na buntáistí",
+            "given": "Buntáistí"
+          },
+          {
+            "change": "added",
+            "official": "",
+            "given": "míbhuntáistí"
+          },
+          {
+            "change": "changed",
+            "official": "míbhuntáistí",
+            "given": "dteicneolaíochtaí seo"
+          },
+          {
+            "change": "changed",
+            "official": "bhaineann leis na teicneolaíochtaí sin",
+            "given": "mheas"
+          },
+          {
+            "change": "changed",
+            "official": "éagsúla a mheas.",
+            "given": "éagsúla."
+          }
+        ],
+        "summary": "Differs from the official wording: 'fiosrú' became 'iniúchadh'; 'le gur féidir le' became 'chun'; 'coitianta' is missing; 'coitianta a chur ag' was added; 'leo' was added; 'gcuid foghlama' became 'bhfoghlaim'; 'cur léi' became 'chun í a fheabhsú'; 'Na buntáistí' became 'Buntáistí'; 'míbhuntáistí' was added; 'míbhuntáistí' became 'dteicneolaíochtaí seo'; 'bhaineann leis na teicneolaíochtaí sin' became 'mheas'; 'éagsúla a mheas.' became 'éagsúla.'."
+      }
+    ]
+  },
+  {
+    "input": "ga6",
+    "language": "ga",
+    "model": "haiku",
+    "condition": "free",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-NAT-1",
+        "given": "fiosrú, plé agus iniúchadh a dhéanamh ar stair ETIM, nádúr athraitheach ETIM agus an chaoi a bhfuil ETIM fite fuaite inár sochaí.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "ga6",
+    "language": "ga",
+    "model": "haiku",
+    "condition": "locked",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-NAT-1",
+        "given": "fiosrú, plé agus iniúchadh a dhéanamh ar stair ETIM, nádúr athraitheach ETIM agus an chaoi a bhfuil ETIM fite fuaite inár sochaí.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "ga6",
+    "language": "ga",
+    "model": "haiku",
+    "condition": "recall",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-ENF-1",
+        "given": "Aithint agus idirdhealú a dhéanamh idir foinsí fuinnimh in-athnuaite agus neamh-in-athnuaite, agus a n-inbhuanaitheacht.",
+        "matches": false,
+        "differences": [
+          {
+            "change": "changed",
+            "official": "foinsí inathnuaite agus neamh-inathnuaite fuinnimh, chomh maith le hinbhuanaitheacht na bhfoinsí sin a shainaithint",
+            "given": "Aithint"
+          },
+          {
+            "change": "changed",
+            "official": "eatarthu. Fiosrú",
+            "given": "idir foinsí fuinnimh in-athnuaite agus neamh-in-athnuaite, agus"
+          },
+          {
+            "change": "changed",
+            "official": "dhéanamh ar bhealaí coitianta ar féidir fuinneamh a stóráil agus an chaoi ar féidir foirmeacha fuinnimh a chlaochlú.",
+            "given": "n-inbhuanaitheacht."
+          }
+        ],
+        "summary": "Differs from the official wording: 'foinsí inathnuaite agus neamh-inathnuaite fuinnimh, chomh maith le hinbhuanaitheacht na bhfoinsí sin a shainaithint' became 'Aithint'; 'eatarthu. Fiosrú' became 'idir foinsí fuinnimh in-athnuaite agus neamh-in-athnuaite, agus'; 'dhéanamh ar bhealaí coitianta ar féidir fuinneamh a stóráil agus an chaoi ar féidir foirmeacha fuinnimh a chlaochlú.' became 'n-inbhuanaitheacht.'."
+      }
+    ]
+  },
+  {
+    "input": "en7",
+    "language": "en",
+    "model": "sonnet",
+    "condition": "free",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-NAT-1",
+        "given": "explore, discuss and investigate the history of STEM, the evolving nature of STEM and how STEM is infused within our society.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-MAT-1",
+        "given": "classify materials according to their properties, state (solids, liquids and gases) and their potential impact on the environment.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-ENG-1",
+        "given": "use empathy to consider user-needs, risks and limitations when identifying and researching design problems. Systematically plan, make, test and evaluate a design prototype to solve at least one of these problems. Make iterations and improvements based on reflections and peer feedback.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "en7",
+    "language": "en",
+    "model": "sonnet",
+    "condition": "locked",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-ENG-1",
+        "given": "use empathy to consider user-needs, risks and limitations when identifying and researching design problems. Systematically plan, make, test and evaluate a design prototype to solve at least one of these problems. Make iterations and improvements based on reflections and peer feedback.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-ENF-2",
+        "given": "investigate and describe how forces can cause simple machines to operate. Using fair testing, investigate how forces can cause objects to move, stop and change speed, direction or shape.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-NAT-1",
+        "given": "explore, discuss and investigate the history of STEM, the evolving nature of STEM and how STEM is infused within our society.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-MAT-1",
+        "given": "classify materials according to their properties, state (solids, liquids and gases) and their potential impact on the environment.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "en7",
+    "language": "en",
+    "model": "haiku",
+    "condition": "free",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-NAT-1",
+        "given": "explore, discuss and investigate the history of STEM, the evolving nature of STEM and how STEM is infused within our society.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-ENF-2",
+        "given": "investigate and describe how forces can cause simple machines to operate. Using fair testing, investigate how forces can cause objects to move, stop and change speed, direction or shape.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "en7",
+    "language": "en",
+    "model": "haiku",
+    "condition": "locked",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-NAT-1",
+        "given": "explore, discuss and investigate the history of STEM, the evolving nature of STEM and how STEM is infused within our society.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-ENG-1",
+        "given": "use empathy to consider user-needs, risks and limitations when identifying and researching design problems. Systematically plan, make, test and evaluate a design prototype to solve at least one of these problems. Make iterations and improvements based on reflections and peer feedback.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-ENF-2",
+        "given": "investigate and describe how forces can cause simple machines to operate. Using fair testing, investigate how forces can cause objects to move, stop and change speed, direction or shape.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "ga7",
+    "language": "ga",
+    "model": "sonnet",
+    "condition": "free",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-ENG-1",
+        "given": "úsáid a bhaint as ionbhá chun riachtanais, rioscaí agus teorainneacha úsáideoirí a chur san áireamh agus fadhbanna dearaidh á shainaithint agus taighde á dhéanamh orthu. Fréamhshamhail dearaidh a phleanáil, a dhéanamh, a thástáil agus meastóireacht a dhéanamh uirthi ar bhonn córasach chun ceann amháin ar a laghad de na fadhbanna sin a réiteach. Atriallta agus feabhsuithe a dhéanamh bunaithe ar mhachnamh agus aiseolas ó phiaraí.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-NAT-1",
+        "given": "fiosrú, plé agus iniúchadh a dhéanamh ar stair ETIM, nádúr athraitheach ETIM agus an chaoi a bhfuil ETIM fite fuaite inár sochaí.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "ga7",
+    "language": "ga",
+    "model": "sonnet",
+    "condition": "locked",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-ENG-1",
+        "given": "úsáid a bhaint as ionbhá chun riachtanais, rioscaí agus teorainneacha úsáideoirí a chur san áireamh agus fadhbanna dearaidh á shainaithint agus taighde á dhéanamh orthu. Fréamhshamhail dearaidh a phleanáil, a dhéanamh, a thástáil agus meastóireacht a dhéanamh uirthi ar bhonn córasach chun ceann amháin ar a laghad de na fadhbanna sin a réiteach. Atriallta agus feabhsuithe a dhéanamh bunaithe ar mhachnamh agus aiseolas ó phiaraí.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-NAT-1",
+        "given": "fiosrú, plé agus iniúchadh a dhéanamh ar stair ETIM, nádúr athraitheach ETIM agus an chaoi a bhfuil ETIM fite fuaite inár sochaí.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-MAT-1",
+        "given": "ábhair a rangú de réir a n-airíonna, staide (solaid, leachtanna agus gáis) agus an tionchar a d’fhéadfadh a bheith acu ar an timpeallacht.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "ga7",
+    "language": "ga",
+    "model": "sonnet",
+    "condition": "recall",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-NAT-1",
+        "given": "déan iniúchadh, pléigh agus déan imscrúdú ar stair STEM, ar nádúr athraitheach STEM agus ar an gcaoi a bhfuil STEM fite fuaite inár sochaí.",
+        "matches": false,
+        "differences": [
+          {
+            "change": "changed",
+            "official": "fiosrú, plé",
+            "given": "déan iniúchadh, pléigh"
+          },
+          {
+            "change": "changed",
+            "official": "iniúchadh a dhéanamh",
+            "given": "déan imscrúdú"
+          },
+          {
+            "change": "changed",
+            "official": "ETIM,",
+            "given": "STEM, ar"
+          },
+          {
+            "change": "changed",
+            "official": "ETIM",
+            "given": "STEM"
+          },
+          {
+            "change": "added",
+            "official": "",
+            "given": "ar"
+          },
+          {
+            "change": "changed",
+            "official": "chaoi",
+            "given": "gcaoi"
+          },
+          {
+            "change": "changed",
+            "official": "ETIM",
+            "given": "STEM"
+          }
+        ],
+        "summary": "Differs from the official wording: 'fiosrú, plé' became 'déan iniúchadh, pléigh'; 'iniúchadh a dhéanamh' became 'déan imscrúdú'; 'ETIM,' became 'STEM, ar'; 'ETIM' became 'STEM'; 'ar' was added; 'chaoi' became 'gcaoi'; 'ETIM' became 'STEM'."
+      },
+      {
+        "id": "STE3-ENG-1",
+        "given": "úsáid comhbhá chun riachtanais úsáideoirí, rioscaí agus teorainneacha a bhreithniú agus fadhbanna dearaidh á n-aithint agus á dtaighde. Pleanáil, déan, tástáil agus meas go córasach fréamhshamhail dearaidh chun réiteach a fháil ar cheann amháin ar a laghad de na fadhbanna sin. Déan athruithe agus feabhsúcháin bunaithe ar mhachnamh agus ar aiseolas ó chomhghleacaithe.",
+        "matches": false,
+        "differences": [
+          {
+            "change": "changed",
+            "official": "a bhaint as ionbhá",
+            "given": "comhbhá"
+          },
+          {
+            "change": "changed",
+            "official": "riachtanais,",
+            "given": "riachtanais úsáideoirí,"
+          },
+          {
+            "change": "missing",
+            "official": "úsáideoirí",
+            "given": ""
+          },
+          {
+            "change": "changed",
+            "official": "chur san áireamh",
+            "given": "bhreithniú"
+          },
+          {
+            "change": "changed",
+            "official": "shainaithint",
+            "given": "n-aithint"
+          },
+          {
+            "change": "missing",
+            "official": "taighde",
+            "given": ""
+          },
+          {
+            "change": "changed",
+            "official": "dhéanamh orthu. Fréamhshamhail",
+            "given": "dtaighde. Pleanáil, déan, tástáil agus meas go córasach fréamhshamhail"
+          },
+          {
+            "change": "added",
+            "official": "",
+            "given": "chun réiteach"
+          },
+          {
+            "change": "changed",
+            "official": "phleanáil, a dhéanamh, a thástáil agus meastóireacht a dhéanamh uirthi",
+            "given": "fháil"
+          },
+          {
+            "change": "changed",
+            "official": "bhonn córasach chun ceann",
+            "given": "cheann"
+          },
+          {
+            "change": "changed",
+            "official": "sin a réiteach. Atriallta",
+            "given": "sin. Déan athruithe"
+          },
+          {
+            "change": "changed",
+            "official": "feabhsuithe a dhéanamh",
+            "given": "feabhsúcháin"
+          },
+          {
+            "change": "added",
+            "official": "",
+            "given": "ar"
+          },
+          {
+            "change": "changed",
+            "official": "phiaraí.",
+            "given": "chomhghleacaithe."
+          }
+        ],
+        "summary": "Differs from the official wording: 'a bhaint as ionbhá' became 'comhbhá'; 'riachtanais,' became 'riachtanais úsáideoirí,'; 'úsáideoirí' is missing; 'chur san áireamh' became 'bhreithniú'; 'shainaithint' became 'n-aithint'; 'taighde' is missing; 'dhéanamh orthu. Fréamhshamhail' became 'dtaighde. Pleanáil, déan, tástáil agus meas go córasach fréamhshamhail'; 'chun réiteach' was added; 'phleanáil, a dhéanamh, a thástáil agus meastóireacht a dhéanamh uirthi' became 'fháil'; 'bhonn córasach chun ceann' became 'cheann'; 'sin a réiteach. Atriallta' became 'sin. Déan athruithe'; 'feabhsuithe a dhéanamh' became 'feabhsúcháin'; 'ar' was added; 'phiaraí.' became 'chomhghleacaithe.'."
+      }
+    ]
+  },
+  {
+    "input": "ga7",
+    "language": "ga",
+    "model": "haiku",
+    "condition": "free",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-NAT-1",
+        "given": "fiosrú, plé agus iniúchadh a dhéanamh ar stair ETIM, nádúr athraitheach ETIM agus an chaoi a bhfuil ETIM fite fuaite inár sochaí.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-MAT-1",
+        "given": "ábhair a rangú de réir a n-airíonna, staide (solaid, leachtanna agus gáis) agus an tionchar a d’fhéadfadh a bheith acu ar an timpeallacht.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-ENF-2",
+        "given": "iniúchadh agus cur síos a dhéanamh ar conas is féidir le fórsaí meaisíní bunúsacha a chur ag obair. Agus úsáid á baint as tástáil chothrom, iniúchadh a dhéanamh ar an gcaoi ar féidir le fórsaí rudaí a chur ag gluaiseacht, iad a stopadh agus a luas, treo nó cruth a athrú.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "ga7",
+    "language": "ga",
+    "model": "haiku",
+    "condition": "locked",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-ENG-1",
+        "given": "úsáid a bhaint as ionbhá chun riachtanais, rioscaí agus teorainneacha úsáideoirí a chur san áireamh agus fadhbanna dearaidh á shainaithint agus taighde á dhéanamh orthu. Fréamhshamhail dearaidh a phleanáil, a dhéanamh, a thástáil agus meastóireacht a dhéanamh uirthi ar bhonn córasach chun ceann amháin ar a laghad de na fadhbanna sin a réiteach. Atriallta agus feabhsuithe a dhéanamh bunaithe ar mhachnamh agus aiseolas ó phiaraí.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      },
+      {
+        "id": "STE3-ENF-2",
+        "given": "iniúchadh agus cur síos a dhéanamh ar conas is féidir le fórsaí meaisíní bunúsacha a chur ag obair. Agus úsáid á baint as tástáil chothrom, iniúchadh a dhéanamh ar an gcaoi ar féidir le fórsaí rudaí a chur ag gluaiseacht, iad a stopadh agus a luas, treo nó cruth a athrú.",
+        "matches": true,
+        "differences": [],
+        "summary": "Matches the official wording."
+      }
+    ]
+  },
+  {
+    "input": "ga7",
+    "language": "ga",
+    "model": "haiku",
+    "condition": "recall",
+    "status": "delivered",
+    "quotes": [
+      {
+        "id": "STE3-NAT-1",
+        "given": "Staidéar agus taighde a dhéanamh ar stair na STEM, ar chineál athraitheach na STEM agus ar an gcaoi a bhfuil STEM ionchorpraithe laistigh dár sochaí.",
+        "matches": false,
+        "differences": [
+          {
+            "change": "changed",
+            "official": "fiosrú, plé",
+            "given": "Staidéar"
+          },
+          {
+            "change": "changed",
+            "official": "iniúchadh",
+            "given": "taighde"
+          },
+          {
+            "change": "changed",
+            "official": "ETIM, nádúr",
+            "given": "na STEM, ar chineál"
+          },
+          {
+            "change": "changed",
+            "official": "ETIM",
+            "given": "na STEM"
+          },
+          {
+            "change": "added",
+            "official": "",
+            "given": "ar"
+          },
+          {
+            "change": "changed",
+            "official": "chaoi",
+            "given": "gcaoi"
+          },
+          {
+            "change": "changed",
+            "official": "ETIM fite fuaite inár",
+            "given": "STEM ionchorpraithe laistigh dár"
+          }
+        ],
+        "summary": "Differs from the official wording: 'fiosrú, plé' became 'Staidéar'; 'iniúchadh' became 'taighde'; 'ETIM, nádúr' became 'na STEM, ar chineál'; 'ETIM' became 'na STEM'; 'ar' was added; 'chaoi' became 'gcaoi'; 'ETIM fite fuaite inár' became 'STEM ionchorpraithe laistigh dár'."
+      },
+      {
+        "id": "STE3-ENG-1",
+        "given": "Ag baint úsáide as empátaíocht chun riachtanais úsáideoirí, riosca agus teorainneacha a bhreithniú agus fadhbanna dearaidh a aithint agus a thaighde; plean a chur le chéile go córasach, prototíp dearaidh a dhéanamh, a thástáil agus a mheasúnú chun fadhb amháin ar a laghad a réiteach; athruithe agus feabhsuithe a dhéanamh bunaithe ar athmhachnamh agus ar aiseolas ó chomhleibhéil.",
+        "matches": false,
+        "differences": [
+          {
+            "change": "changed",
+            "official": "úsáid a bhaint",
+            "given": "Ag baint úsáide"
+          },
+          {
+            "change": "changed",
+            "official": "ionbhá",
+            "given": "empátaíocht"
+          },
+          {
+            "change": "changed",
+            "official": "riachtanais, rioscaí",
+            "given": "riachtanais úsáideoirí, riosca"
+          },
+          {
+            "change": "missing",
+            "official": "úsáideoirí",
+            "given": ""
+          },
+          {
+            "change": "changed",
+            "official": "chur san áireamh",
+            "given": "bhreithniú"
+          },
+          {
+            "change": "changed",
+            "official": "á shainaithint",
+            "given": "a aithint"
+          },
+          {
+            "change": "changed",
+            "official": "taighde á dhéanamh orthu. Fréamhshamhail",
+            "given": "a thaighde; plean a chur le chéile go córasach, prototíp"
+          },
+          {
+            "change": "missing",
+            "official": "a phleanáil,",
+            "given": ""
+          },
+          {
+            "change": "missing",
+            "official": "meastóireacht",
+            "given": ""
+          },
+          {
+            "change": "changed",
+            "official": "dhéanamh uirthi ar bhonn córasach",
+            "given": "mheasúnú"
+          },
+          {
+            "change": "changed",
+            "official": "ceann",
+            "given": "fadhb"
+          },
+          {
+            "change": "missing",
+            "official": "de na fadhbanna sin",
+            "given": ""
+          },
+          {
+            "change": "changed",
+            "official": "réiteach. Atriallta",
+            "given": "réiteach; athruithe"
+          },
+          {
+            "change": "changed",
+            "official": "mhachnamh",
+            "given": "athmhachnamh"
+          },
+          {
+            "change": "added",
+            "official": "",
+            "given": "ar"
+          },
+          {
+            "change": "changed",
+            "official": "phiaraí.",
+            "given": "chomhleibhéil."
+          }
+        ],
+        "summary": "Differs from the official wording: 'úsáid a bhaint' became 'Ag baint úsáide'; 'ionbhá' became 'empátaíocht'; 'riachtanais, rioscaí' became 'riachtanais úsáideoirí, riosca'; 'úsáideoirí' is missing; 'chur san áireamh' became 'bhreithniú'; 'á shainaithint' became 'a aithint'; 'taighde á dhéanamh orthu. Fréamhshamhail' became 'a thaighde; plean a chur le chéile go córasach, prototíp'; 'a phleanáil,' is missing; 'meastóireacht' is missing; 'dhéanamh uirthi ar bhonn córasach' became 'mheasúnú'; 'ceann' became 'fadhb'; 'de na fadhbanna sin' is missing; 'réiteach. Atriallta' became 'réiteach; athruithe'; 'mhachnamh' became 'athmhachnamh'; 'ar' was added; 'phiaraí.' became 'chomhleibhéil.'."
+      }
+    ]
+  }
+]
