@@ -57,6 +57,19 @@ class MeaningCheck(BaseModel):
     findings: list[Finding]
 
 
+class SafetyFinding(BaseModel):
+    activity_index: int = Field(description="0-based index of the activity the risk is in")
+    quote: str = Field(description="The exact words from the activity that create the risk, copied character for character")
+    issue: str = Field(description="What the risk is, one sentence")
+    suggested_fix: str = Field(description="A safe replacement for the quoted words, in the plan language")
+
+
+class SafetyCheck(BaseModel):
+    """English plans: safety, safeguarding and privacy only. Every finding is a withhold."""
+
+    findings: list[SafetyFinding]
+
+
 class RepairedActivity(BaseModel):
     text: str
 

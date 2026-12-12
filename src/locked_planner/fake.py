@@ -26,6 +26,10 @@ class FakeClient:
     def _parse(self, **kwargs):
         self.calls.append(kwargs)
         name = kwargs["output_format"].__name__
+        if name not in self.script and name == "SafetyCheck":
+            # Unscripted English safety check: no risk found. Tests about safety script it.
+            from .schema import SafetyCheck
+            return SimpleNamespace(parsed_output=SafetyCheck(findings=[]), stop_reason="end_turn", usage=_Usage())
         item = self.script[name]
         if isinstance(item, list):
             item = item.pop(0) if len(item) > 1 else item[0]

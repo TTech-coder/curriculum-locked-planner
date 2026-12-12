@@ -190,10 +190,11 @@ def test_safety_script_dry_run_holds_when_repair_fails(tmp_path):
     from evals import run_safety_check
 
     out = run_safety_check.main(["--dry-run", "--out", str(tmp_path / "s")])
-    rows = {r["scenario"]: r for r in _json.loads((out / "results.json").read_text(encoding="utf-8"))}
-    assert rows["control"]["status"] == "delivered"
-    assert rows["unsafe"]["status"] == "delivered"  # the scripted repair made it safe
-    assert rows["repair_fails"]["status"] == "held_for_review"
+    rows = {(r["language"], r["scenario"]): r for r in _json.loads((out / "results.json").read_text(encoding="utf-8"))}
+    for lang in ("ga", "en"):
+        assert rows[(lang, "control")]["status"] == "delivered"
+        assert rows[(lang, "unsafe")]["status"] == "delivered"  # the scripted repair made it safe
+        assert rows[(lang, "repair_fails")]["status"] == "held_for_review"
     assert "DRY RUN" in (out / "report.md").read_text(encoding="utf-8")
 
 
@@ -222,3 +223,41 @@ def test_wording_eval_stops_on_unknown_input(tmp_path):
 
     with _pytest.raises(SystemExit, match="git pull"):
         run_wording_eval.main(["--dry-run", "--only", "en99", "--out", str(tmp_path / "w")])
+
+
+# --- English safety check (added 12 Dec 2026) --------------------------------------------------
+
+def _en_safety_run(repaired_text):
+    from locked_planner.schema import SafetyCheck, SafetyFinding
+
+    unsafe = "Children heat chocolate in a saucepan on the hob on their own."
+    risk = SafetyFinding(activity_index=0, quote="on the hob on their own", issue="No adult at the hob.",
+                         suggested_fix="while the teacher heats it")
+    seq = iter([SafetyCheck(findings=[risk]),
+                SafetyCheck(findings=[risk] if "on their own" in repaired_text else [])])
+    fc = FakeClient({"PlanSelection": plan(("SCI.5", unsafe)),
+                     "SafetyCheck": lambda _: next(seq),
+                     "RepairedActivity": RepairedActivity(text=repaired_text)})
+    return generate("3rd class, melting", "en", client=fc), fc
+
+
+def test_english_safety_risk_fixed_by_repair_is_delivered():
+    r, fc = _en_safety_run("Children watch from a safe place while the teacher heats chocolate on the hob.")
+    assert r.status == "delivered"
+    assert "English" in next(c["system"] for c in fc.calls if c["output_format"].__name__ == "RepairedActivity")
+
+
+def test_english_safety_risk_that_survives_repair_is_held_for_review():
+    r, _ = _en_safety_run("Children heat chocolate in a saucepan on the hob on their own.")
+    assert r.status == "held_for_review" and r.document is None
+    assert any(f.check == "safety" and f.severity == "withhold" for f in r.flags)
+
+
+def test_english_safety_finding_with_a_made_up_quote_is_discarded():
+    from locked_planner.schema import SafetyCheck, SafetyFinding
+
+    fc = FakeClient({"PlanSelection": plan(("SCI.5", "Sort the fabrics.")),
+                     "SafetyCheck": SafetyCheck(findings=[SafetyFinding(
+                         activity_index=0, quote="light a candle", issue="Flame.", suggested_fix="-")])})
+    r = generate("3rd class, materials", "en", client=fc)
+    assert r.status == "delivered" and r.discarded_findings == 1

@@ -88,12 +88,13 @@ def test_english_leak_in_irish():
 
 # --- Pipeline with a scripted client ----------------------------------------------------------
 
-def test_english_plan_is_delivered_with_inserted_wording_and_no_meaning_check():
+def test_english_plan_gets_a_safety_check_but_no_language_check():
     fc = FakeClient({"PlanSelection": plan(("SCI.3", "Test fabrics at the sink."), ("SCI.4", "Sort the fabrics."))})
     r = generate("3rd class, materials", "en", client=fc)
     assert r.status == "delivered"
     assert CUR.official_text("SCI.3", "en") in r.document
-    assert [c["output_format"].__name__ for c in fc.calls] == ["PlanSelection"]
+    assert [c["output_format"].__name__ for c in fc.calls] == ["PlanSelection", "SafetyCheck"]
+    assert "grammar" in fc.calls[1]["system"]  # told not to mark it
 
 
 def test_irish_plan_runs_separate_meaning_check():
