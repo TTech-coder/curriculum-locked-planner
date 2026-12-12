@@ -24,11 +24,11 @@ def test_mcp_unknown_id_is_an_error():
         mcp_server.get_outcome_text("SCI.0")
 
 
-def test_mcp_server_registers_six_read_only_tools():
+def test_mcp_server_registers_seven_read_only_tools():
     pytest.importorskip("mcp")
     srv = mcp_server.build_server()
     tools = asyncio.run(srv.list_tools())
-    assert sorted(t.name for t in tools) == ["check_outcome_wording", "check_plan_outcomes", "get_outcome_text",
+    assert sorted(t.name for t in tools) == ["check_outcome_wording", "check_plan_outcomes", "curriculum_source", "get_outcome_text",
                                              "list_outcomes", "render_outcomes", "search_outcomes"]
 
 

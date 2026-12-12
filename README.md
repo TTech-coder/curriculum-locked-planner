@@ -105,7 +105,8 @@ plugin/data/ncca-ste-stage3/         Real sample: the 12 Stage 3 STE Learning Ou
                                      with printed page numbers and a signed print check. The plugin's default
 plugin/                              A Claude Code plugin: a Skill plus an MCP server
   mcp/server.py                      Read-only tools: list, search, get and render outcomes;
-                                     check one outcome's wording, or every outcome in a finished plan
+                                     check one outcome's wording, or every outcome in a finished plan;
+                                     show the source, licence, attribution and print check
   skills/curriculum-locked-plan/     The planning workflow as a Skill. It must pass the wording check
                                      before it hands a plan back
   data/curriculum.json               A tiny SYNTHETIC curriculum used by the tests (not NCCA material)
@@ -114,6 +115,7 @@ src/locked_planner/                  The same method as an API pipeline
 evals/
   run_wording_eval.py                With and without the lock: how often is the wording exactly right?
   run_eval.py                        Blind comparison of models: rubric, letter-coded drafts, cost, time
+  run_search_eval.py                 Does search find the right outcome from a teacher's words? Offline
 tools/extract_ste_stage3.py          How the real sample was taken from the PDFs
 tests/                               Offline tests; no API key needed
 .github/workflows/tests.yml          Runs the tests and every dry run on each push
@@ -183,7 +185,8 @@ the NCCA or the Department.
 
 ```bash
 pip install -e ".[dev]"
-python -m pytest                                    # 112 tests, offline
+python -m pytest                                    # 124 tests, offline
+python evals/run_search_eval.py                     # search against the real sample, offline
 python evals/run_wording_eval.py --dry-run          # the with/without flow, scripted outputs
 python evals/run_eval.py --dry-run                  # the model comparison flow, scripted outputs
 python evals/run_safety_check.py --dry-run          # the held-for-review path, scripted outputs
@@ -379,6 +382,28 @@ especially in Irish. When I compared models for TeachersTech, Claude Sonnet 5.5 
 and Google's Gemini 4 Argon 26.7. An external reviewer pointed out that a 0.2-point gap, without
 per-example scores, repeat runs and agreement between reviewers, doesn't establish a meaningful
 difference. That's why the report says so before you can quote it.
+
+### Search, and where it breaks
+
+`run_search_eval.py` asks a narrower question: given a teacher's word, does `search_outcomes` find
+the outcome they mean? It runs the server's own search over 26 cases against the real sample, no
+model and no key. Three topics that aren't in Stage 3 STE (magnets, volcanoes, maighnéid) must
+return nothing, because a loosely related outcome quoted word for word is still the wrong outcome.
+
+| | Found |
+|---|---|
+| English (13 cases) | 11 |
+| Irish (10 cases) | 9 |
+| Off-curriculum topics correctly return nothing | 3 of 3 |
+
+The three misses stay in on purpose: words in a different order from the print ("animals and
+plants"), a teacher's word that isn't the printed one ("coding" for algorithms and debugging), and
+an Irish mutation ("an tsolais" for solas). That's where a plain keyword search stops working.
+Claude can retry with other words or call `list_outcomes`, but the misses show the next thing to fix.
+
+The server also has `curriculum_source`, which returns the source, licence, attribution and print
+check, plus a SHA-256 fingerprint of the data file, so a plan can say exactly which version of the
+wording it came from. Every tool is marked read-only for MCP clients.
 
 ## How this was built
 

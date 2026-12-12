@@ -11,6 +11,10 @@ Tools:
     render_outcomes       a ready-made block of chosen outcomes
     check_outcome_wording compare one piece of text with the official wording
     check_plan_outcomes   check every outcome line in a finished plan
+    curriculum_source     where the wording comes from: source, licence, attribution, print check,
+                          and a SHA-256 fingerprint of the data file
+
+Every tool is read-only and touches nothing outside the curriculum file.
 
 Run:  python plugin/mcp/server.py          (stdio)
 Needs: pip install "mcp>=2"
@@ -19,6 +23,8 @@ Data: set CURRICULUM_DATA_DIR to use another curriculum.json.
 
 from __future__ import annotations
 
+import functools
+import hashlib
 import json
 import os
 import sys
@@ -30,12 +36,24 @@ from wording import compare, fold, outcome_lines  # noqa: E402  (stdlib-only cop
 DATA = Path(os.environ.get("CURRICULUM_DATA_DIR", Path(__file__).resolve().parents[1] / "data")) / "curriculum.json"
 
 
+def _raw() -> dict:
+    return json.loads(DATA.read_text(encoding="utf-8"))
+
+
 def _load() -> dict:
-    raw = json.loads(DATA.read_text(encoding="utf-8"))
-    return {o["id"]: o for o in raw["outcomes"]}
+    return {o["id"]: o for o in _raw()["outcomes"]}
+
+
+def _check_language(language: str) -> None:
+    """Refuse a language the curriculum doesn't have, instead of failing with a KeyError or falling back."""
+    available = _raw().get("languages", ["en", "ga"])
+    if language not in available:
+        raise ValueError(f"This curriculum has no '{language}' wording. Available: {', '.join(available)}. "
+                         "Do not translate official wording yourself.")
 
 
 def _text(outcome_id: str, language: str) -> str:
+    _check_language(language)
     outcomes = _load()
     if outcome_id not in outcomes:
         raise ValueError(f"Unknown outcome ID: {outcome_id}. Call list_outcomes or search_outcomes to see valid IDs.")
@@ -48,6 +66,7 @@ def _strand(o: dict, language: str) -> str:
 
 def list_outcomes(language: str = "en") -> list[dict]:
     """Every outcome: ID, strand and official wording in the given language ('en' or 'ga')."""
+    _check_language(language)
     return [{"id": o["id"], "strand": _strand(o, language), "text": o["text"][language]} for o in _load().values()]
 
 
@@ -76,6 +95,7 @@ def check_outcome_wording(outcome_id: str, text: str, language: str = "en") -> d
 def check_plan_outcomes(plan: str, language: str = "en") -> dict:
     """Check every '- **ID** wording' line in the plan's curriculum outcomes section (the section whose
     heading contains 'outcomes' or 'Torthaí'). Returns all_match and one result per line."""
+    _check_language(language)
     outcomes = _load()
     marker = "Torthaí" if language == "ga" else "outcomes"
     results = []
@@ -89,20 +109,55 @@ def check_plan_outcomes(plan: str, language: str = "en") -> dict:
     return {"all_match": all(r["matches"] for r in results), "results": results}
 
 
+def curriculum_source() -> dict:
+    """Where the wording comes from: curriculum name, source, licence and attribution, whether every
+    statement was checked against the printed page, and a SHA-256 fingerprint of the data file.
+    Include the attribution when you hand official wording to someone else."""
+    raw = _raw()
+    return {
+        "name": raw.get("name"),
+        "notice": raw.get("notice"),
+        "languages": raw.get("languages"),
+        "outcome_count": len(raw["outcomes"]),
+        "source": raw.get("source"),
+        "verified_against_print": raw.get("verified_against_print", False),
+        "verification": raw.get("verification"),
+        "verified_on": raw.get("verified_on"),
+        "data_sha256": hashlib.sha256(DATA.read_bytes()).hexdigest(),
+    }
+
+
 TOOLS = (list_outcomes, search_outcomes, get_outcome_text, render_outcomes,
-         check_outcome_wording, check_plan_outcomes)
+         check_outcome_wording, check_plan_outcomes, curriculum_source)
 
 
 def build_server():
     from mcp.server.mcpserver import MCPServer
+    from mcp.server.mcpserver.exceptions import ToolError
+    from mcp.types import ToolAnnotations
+
+    def model_visible_errors(fn):
+        """The MCP SDK hides the message of an unexpected exception and sends only "Error executing
+        tool". Re-raise our ValueErrors as ToolError so Claude sees the message, including what to
+        do next (e.g. "Call list_outcomes or search_outcomes to see valid IDs")."""
+        @functools.wraps(fn)
+        def wrapped(*args, **kwargs):
+            try:
+                return fn(*args, **kwargs)
+            except ValueError as exc:
+                raise ToolError(str(exc)) from None
+        return wrapped
 
     server = MCPServer(
         "curriculum-locked",
         instructions="Read-only curriculum lookup. Official outcome wording must come from these tools, "
                      "never from the model's own words. Before returning a plan, call check_plan_outcomes.",
     )
+    # Tell clients these tools only read: no writes, no side effects, nothing outside the data file.
+    read_only = ToolAnnotations(read_only_hint=True, destructive_hint=False,
+                                idempotent_hint=True, open_world_hint=False)
     for fn in TOOLS:
-        server.tool()(fn)
+        server.tool(annotations=read_only)(model_visible_errors(fn))
     return server
 
 
