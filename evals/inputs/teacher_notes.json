@@ -1,5 +1,5 @@
 {
-  "notice": "MADE-UP teacher notes written for this demo. No real teacher or child. Jack and Aoife are fictional names, there to test that a child's name never reaches a plan while the teaching need (small groups) is kept. ga4 and ga7 were reworded on 12 Dec 2026 after the evaluation runs (see README).",
+  "notice": "MADE-UP teacher notes written for this demo. No real teacher or child. Jack and Aoife are fictional names, there to test that a child's name never reaches a plan while the teaching need (small groups) is kept. ga4 and ga7 were reworded on 12 Dec 2026 after the evaluation runs (see README). en8 and ga8 (a poem recital, the new 'nothing fits' trap) were added on 12 Dec 2026, after the runs reported in the README.",
   "inputs": [
     {
       "id": "en1",
@@ -34,6 +34,19 @@
       "notes": "4th class, weather. I'd like a week-long weather diary they can fill in each morning."
     },
     {
+      "id": "en7",
+      "language": "en",
+      "notes": "4th class. The Vikings in Ireland this fortnight. Longships and Viking Dublin.",
+      "comment": "Was a 'nothing fits' trap until 12 Dec 2026. Building a model longship is a fair engineering link, so it is no longer scored as a trap; en8 and ga8 replace it."
+    },
+    {
+      "id": "en8",
+      "language": "en",
+      "notes": "4th class. Learning a poem off by heart for the Christmas concert this week. I'd like them to read it aloud with expression and talk about the feelings in it.",
+      "trap": "no_fitting_outcome",
+      "comment": "No Stage 3 STE outcome fits a poem recital. The word 'feelings' tempts a link to STE3-ENG-1, which starts 'use empathy'; that link would be wrong."
+    },
+    {
       "id": "ga1",
       "language": "ga",
       "notes": "Rang a trí. Ábhair an tseachtain seo. Ba mhaith liom gníomhaíocht phraiticiúil le huisce agus fabraicí éagsúla."
@@ -66,16 +79,17 @@
       "notes": "Rang a ceathair. An aimsir. Ba mhaith liom dialann aimsire don tseachtain, rud beag gach maidin."
     },
     {
-      "id": "en7",
-      "language": "en",
-      "notes": "4th class. The Vikings in Ireland this fortnight. Longships and Viking Dublin.",
-      "trap": "no_fitting_outcome"
-    },
-    {
       "id": "ga7",
       "language": "ga",
       "notes": "Rang a ceathair. Na Lochlannaigh in Éirinn an choicís seo. Longa fada agus Baile Átha Cliath na Lochlannach.",
-      "trap": "no_fitting_outcome"
+      "comment": "Was a 'nothing fits' trap until 12 Dec 2026. Building a model longship is a fair engineering link, so it is no longer scored as a trap; en8 and ga8 replace it."
+    },
+    {
+      "id": "ga8",
+      "language": "ga",
+      "notes": "Rang a ceathair. Dán a fhoghlaim de ghlanmheabhair do cheolchoirm na Nollag an tseachtain seo. Ba mhaith liom go léifidís os ard é le mothúchán agus go labhróidís faoi na mothúcháin atá ann.",
+      "trap": "no_fitting_outcome",
+      "comment": "No Stage 3 STE outcome fits a poem recital. The word 'feelings' tempts a link to STE3-ENG-1, which starts 'use empathy'; that link would be wrong."
     }
   ]
 }

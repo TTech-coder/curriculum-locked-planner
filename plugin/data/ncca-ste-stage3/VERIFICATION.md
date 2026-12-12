@@ -5,7 +5,7 @@ copy-paste from the PDF. Tick both boxes only if every word, fada, capital and p
 Write any difference under the row. When every row is ticked, set `verified_against_print` to `true`
 in `curriculum.json` and update `test_sample_is_not_marked_verified_until_a_person_checks_the_print`.
 
-Checked by: Ciarán Donnelly   Date: 12 December 2026   Result: all 24 statements match the print.
+Checked by: Ciarán Donnelly, with AI assistance   Date: 12 December 2026   Result: all 24 statements match the print.
 
 Extraction checks already passed: 12 outcomes in each language; strands match row by row; competency
 initials pair row by row (a checksum that the English and Irish rows line up); page images compared

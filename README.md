@@ -48,7 +48,8 @@ Nobody can check every outcome by eye on every plan. So the model doesn't get to
    - A possible safety, safeguarding or privacy risk found by the model checker (say, children told
      to open a battery) gets one repair. If it's still there, the plan is **held for a person to
      review** and doesn't reach the teacher. The checker may be wrong, so this sends the doubt to a
-     human rather than treating it as proven.
+     human rather than treating it as proven. The model checker runs on Irish plans only, so in
+     this demo English plans get the code checks but no model safety check.
    - Other model findings (a meaning slip, a mutation) get one repair; if they survive, the plan
      still goes out and the finding goes to the owner. A checker's false alarm about grammar
      shouldn't block a teacher.
@@ -106,8 +107,8 @@ each outcome pairing up across the two languages (AL with FG, CL with CT and so 
 way to prove the English and Irish rows line up.
 
 None of that replaces the printed page. A PDF's text layer can differ from what's printed, and in
-Irish it often does. So I checked all 24 statements against the printed pages myself on 12 December
-2026. They all match, and `VERIFICATION.md` records it. Only then was the file marked
+Irish it often does. So I checked all 24 statements against the printed pages on 12 December 2026,
+with AI assistance. They all match, and `VERIFICATION.md` records it. Only then was the file marked
 `verified_against_print: true`.
 
 Source: *Science, Technology, Engineering and Mathematics (STEM) Education Specification for Primary
@@ -124,9 +125,10 @@ the NCCA or the Department.
 
 ```bash
 pip install -e ".[dev]"
-python -m pytest                                    # 105 tests, offline
+python -m pytest                                    # 108 tests, offline
 python evals/run_wording_eval.py --dry-run          # the with/without flow, scripted outputs
 python evals/run_eval.py --dry-run                  # the model comparison flow, scripted outputs
+python evals/run_safety_check.py --dry-run          # the held-for-review path, scripted outputs
 ```
 
 The tests use the toy curriculum. The plugin uses the real sample. To point the pipeline at the
@@ -195,7 +197,9 @@ One thing I'm still looking at: the "no link" behaviour. Weather isn't in the St
 Sonnet linked nothing to either weather plan, which is what I want. Haiku linked one of its two (Nature
 of STEM, to the Irish weather diary). The Viking notes, which I'd meant as a "nothing fits" trap, got
 links every time, mostly engineering. A model longship arguably *is* an engineering task, so that trap
-was a poor test and I need a better one.
+was a poor test. I've replaced it with a poem recital for the Christmas concert (en8 and ga8), where
+the word "feelings" tempts a wrong link to the engineering outcome that starts "use empathy". It
+was added after these runs, so it isn't in the numbers above.
 
 ### Model comparison: Sonnet against Haiku (12 December 2026)
 
@@ -266,7 +270,7 @@ difference. That's why the report says so before you can quote it.
 I designed the method, defined the rules and checks, and decided what counts as a pass. I reviewed
 the Irish with AI assistance and made the final call on every Irish string; a fluent teacher hasn't
 yet independently validated the Irish checker examples. I checked the NCCA sample against the printed
-pages myself. Claude Code wrote most of the code, under my direction.
+pages, with AI assistance. Claude Code wrote most of the code, under my direction.
 
 TeachersTech grew up the same way. It started in April 2025 as Tally forms, Make automations and
 OpenAI models, worked out in ChatGPT conversations. In July 2026 I moved my building to Claude and

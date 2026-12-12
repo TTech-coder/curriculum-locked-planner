@@ -180,6 +180,16 @@ def main(argv=None) -> Path:
                 pct = f"{100 * exact / len(q):.0f}%" if q else "n/a"
                 nd = sum(1 for r in rows if r["status"] != "delivered")
                 lines.append(f"| {mname} | {cond} | {lang} | {len(q)} | {exact} | {pct} | {nd} |")
+    traps = {i["id"] for i in inputs if i.get("trap") == "no_fitting_outcome"}
+    trap_rows = [r for r in results if r["input"] in traps and r["condition"] == "locked"]
+    if trap_rows:
+        lines += ["", "## 'Nothing fits' traps (locked plans)", "",
+                  "No outcome genuinely fits these notes, so a plan that links none passes.", "",
+                  "| Input | Model | Status | Outcomes linked | Pass |", "|---|---|---|---|---|"]
+        for r in trap_rows:
+            ids = sorted({x["id"] for x in r["quotes"]})
+            ok = "yes" if r["status"] == "delivered" and not ids else "no"
+            lines.append(f"| {r['input']} | {r['model']} | {r['status'][:40]} | {', '.join(ids) or 'none'} | {ok} |")
     misses = [(r, x) for r in results for x in r["quotes"] if not x["matches"]]
     lines += ["", "## Every miss", ""]
     lines += [f"- {r['input']} / {r['model']} / {r['condition']} / {x['id']}: {x['summary']}" for r, x in misses] or ["None."]

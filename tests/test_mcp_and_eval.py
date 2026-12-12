@@ -37,7 +37,7 @@ def test_dry_run_eval_is_blind_and_complete(tmp_path):
 
     out = run_eval.main(["--dry-run", "--out", str(tmp_path / "run"), "--seed", "1"])
     key = json.loads((out / "private" / "key.json").read_text())
-    assert len(key) == 14
+    assert len(key) == 16
     for input_id, letters in key.items():
         assert sorted(letters) == ["A", "B"] and sorted(letters.values()) == ["haiku", "sonnet"]
         for letter in letters:

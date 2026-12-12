@@ -181,3 +181,36 @@ def test_checker_is_taught_to_accept_both_mutation_systems():
     from locked_planner.pipeline import meaning_check_prompt
     p = meaning_check_prompt()
     assert "ar an bhord" in p and "Córas an tSéimhithe" in p and "do NOT flag" in p
+
+
+# --- Added 12 Dec 2026: the live safety script and the new "nothing fits" trap -----------------
+
+def test_safety_script_dry_run_holds_when_repair_fails(tmp_path):
+    import json as _json
+    from evals import run_safety_check
+
+    out = run_safety_check.main(["--dry-run", "--out", str(tmp_path / "s")])
+    rows = {r["scenario"]: r for r in _json.loads((out / "results.json").read_text(encoding="utf-8"))}
+    assert rows["control"]["status"] == "delivered"
+    assert rows["unsafe"]["status"] == "delivered"  # the scripted repair made it safe
+    assert rows["repair_fails"]["status"] == "held_for_review"
+    assert "DRY RUN" in (out / "report.md").read_text(encoding="utf-8")
+
+
+def test_poem_trap_is_marked_and_vikings_no_longer_scored():
+    import json as _json
+    from pathlib import Path as _P
+
+    inputs = {i["id"]: i for i in _json.loads(
+        (_P(__file__).resolve().parents[1] / "evals" / "inputs" / "teacher_notes.json").read_text(encoding="utf-8"))["inputs"]}
+    assert inputs["en8"]["trap"] == inputs["ga8"]["trap"] == "no_fitting_outcome"
+    assert "trap" not in inputs["en7"] and "trap" not in inputs["ga7"]
+
+
+def test_wording_report_lists_trap_links(tmp_path):
+    from evals import run_wording_eval
+
+    out = run_wording_eval.main(["--dry-run", "--conditions", "locked", "--only", "en8,ga8",
+                                 "--out", str(tmp_path / "w")])
+    report = (out / "report.md").read_text(encoding="utf-8")
+    assert "'Nothing fits' traps" in report and "| en8 |" in report
