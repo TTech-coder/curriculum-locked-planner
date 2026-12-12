@@ -28,7 +28,9 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import os
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -138,20 +140,27 @@ def main(argv=None) -> Path:
         inputs = [i for i in inputs if i["id"] in set(args.only.split(","))]
     out = Path(args.out or ROOT / "evals" / "runs" / ("wording-" + dt.datetime.now().strftime("%Y%m%d-%H%M%S")))
     out.mkdir(parents=True, exist_ok=True)
+    if not args.dry_run and not os.environ.get("ANTHROPIC_API_KEY"):
+        sys.exit("ANTHROPIC_API_KEY is not set in this window. Set it (step 13), then run again.")
     client = make_client(args.dry_run, curriculum)
 
+    jobs = [(item, mname, model, cond) for item in inputs for mname, model in models.items()
+            for cond in conditions if not (cond == "recall" and item["language"] != "ga")]
+    print(f"{len(jobs)} runs. Each prints a line when it finishes; a run can take a minute or more.", flush=True)
     results = []
-    for item in inputs:
-        for mname, model in models.items():
-            for cond in conditions:
-                if cond == "recall" and item["language"] != "ga":
-                    continue
-                try:
-                    r = run_one(client, curriculum, item, model, cond)
-                except ModelRefusal:
-                    r = {"status": "refused", "quotes": []}
-                results.append({"input": item["id"], "language": item["language"], "model": mname,
-                                "condition": cond, **r})
+    for n, (item, mname, model, cond) in enumerate(jobs, 1):
+        print(f"[{n}/{len(jobs)}] {item['id']} {mname} {cond} ...", end=" ", flush=True)
+        t0 = time.perf_counter()
+        try:
+            r = run_one(client, curriculum, item, model, cond)
+        except ModelRefusal:
+            r = {"status": "refused", "quotes": []}
+        except Exception as e:  # keep going; one failed call shouldn't waste the whole run
+            r = {"status": f"error: {type(e).__name__}: {e}"[:300], "quotes": []}
+        exact = sum(1 for x in r["quotes"] if x["matches"])
+        print(f"{r['status'][:60]}, {exact}/{len(r['quotes'])} exact, {time.perf_counter() - t0:.0f}s", flush=True)
+        results.append({"input": item["id"], "language": item["language"], "model": mname,
+                        "condition": cond, **r})
     (out / "results.json").write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
 
     lines = ["# Wording accuracy, with and without the lock"

@@ -19,6 +19,7 @@ import argparse
 import csv
 import datetime as dt
 import json
+import os
 import random
 import statistics
 import string
@@ -124,8 +125,14 @@ def main(argv=None) -> Path:
         inputs = [i for i in inputs if i["id"] in keep]
     out = Path(args.out or ROOT / "evals" / "runs" / dt.datetime.now().strftime("%Y%m%d-%H%M%S"))
     (out / "private").mkdir(parents=True, exist_ok=True)
+    if not args.dry_run and not os.environ.get("ANTHROPIC_API_KEY"):
+        sys.exit("ANTHROPIC_API_KEY is not set in this window. Set it, then run again.")
     client = make_client(args.dry_run)
     rng = random.Random(args.seed)
+    total = len(inputs) * len(configs)
+    print(f"{total} drafts to generate, then judge scoring. Each prints a line; a draft can take a minute or more.",
+          flush=True)
+    done = 0
     rubric = (ROOT / "evals" / "rubric.md").read_text(encoding="utf-8")
 
     key, rows = {}, []
@@ -135,6 +142,8 @@ def main(argv=None) -> Path:
         rng.shuffle(names)
         key[item["id"]] = {}
         for letter, name in zip(string.ascii_uppercase, names):
+            done += 1
+            print(f"[{done}/{total}] {item['id']} {name} ...", end=" ", flush=True)
             try:
                 r = generate(item["notes"], item["language"], client=client, **configs[name])
                 status, doc = r.status, r.document
@@ -146,6 +155,12 @@ def main(argv=None) -> Path:
                 status, doc = "refused", None
                 row = dict(input=item["id"], letter=letter, config=name, status=status, flags=[str(e)],
                            cost_usd=0.0, input_tokens=0, output_tokens=0, seconds=0.0, discarded_findings=0)
+            except Exception as e:  # keep going; one failed call shouldn't waste the whole run
+                status, doc = "error", None
+                row = dict(input=item["id"], letter=letter, config=name, status=status,
+                           flags=[f"{type(e).__name__}: {e}"[:300]],
+                           cost_usd=0.0, input_tokens=0, output_tokens=0, seconds=0.0, discarded_findings=0)
+            print(f"{status}, ${row['cost_usd']:.3f}, {row['seconds']:.0f}s", flush=True)
             key[item["id"]][letter] = name
             rows.append(row)
             d = out / "drafts" / item["id"]
@@ -156,6 +171,7 @@ def main(argv=None) -> Path:
 
     # 2. Model judge scores by letter only. Different call, different model from the generators by default.
     judge_scores = {}
+    print("Judge scoring ...", flush=True)
     for row in rows:
         if row["status"] != "delivered":
             continue
