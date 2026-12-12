@@ -248,7 +248,7 @@ def test_error_pairs_match_skill_reference():
         assert p["right"] in ref and p["pattern"] in ref
         if p["wrong"]:
             assert p["wrong"] in ref
-    assert {p["severity"] for p in pairs} == {"repair", "flag", "clean"}
+    assert {p["severity"] for p in pairs} == {"withhold", "repair", "flag", "clean"}
 
 
 def test_plugin_manifests_are_valid_json_and_point_at_the_server():

@@ -18,9 +18,13 @@ I learned how big that gap is the hard way. In July 2026 I built a bank of the n
 Learning Outcomes in English and Irish, partly by copying text out of the official PDFs and partly
 with AI models that searched for the wording and returned it. Later I compared the bank with the
 printed specifications. For Social and Environmental Education, all 65 English outcomes matched the
-page. Only 1 of the 65 Irish outcomes did. Across four curriculum areas, 252 of 346 Irish outcomes
-differed from the print: words changed, phrases paraphrased, and in places wording that was never on
-the page at all. It all looked finished.
+page. Only 1 of the 65 Irish outcomes did. Across four curriculum areas (Wellbeing, STE, SEE and
+Arts), 252 of the 346 Irish outcomes in my bank differed from the print. That count includes every
+difference, from a missing fada to a paraphrased phrase to wording that was never on the page; I
+didn't grade how serious each one was. It all looked finished.
+
+To be clear about what this shows: these were errors in *my* bank, made by my process. They aren't
+errors in the NCCA's specifications, and they aren't a general failure rate for AI-written Irish.
 
 Nobody can check every outcome by eye on every plan. So the model doesn't get to write them.
 
@@ -38,10 +42,17 @@ Nobody can check every outcome by eye on every plan. So the model doesn't get to
    Its findings must quote words that are really in the text, or they're thrown out.
 5. **Repair one section, once.** Only the flagged activity goes back. Rewriting the whole document to
    fix one sentence tends to break something else.
-6. **Code can stop a plan. A model's opinion can't.** Faults code can prove (an outcome ID that
-   doesn't exist, a child's name from the notes, Irish that is mostly English) get one repair and
-   then stop the plan. A model checker's finding gets one repair; if it survives, the plan still goes
-   out and the finding goes to the owner. Teachers shouldn't be blocked by a checker's false alarm.
+6. **What happens to a problem depends on how serious it is, not only on who found it.**
+   - Faults code can prove (an outcome ID that doesn't exist, a child's name from the notes, Irish
+     that is mostly English, unreadable model output) get one repair or retry, then stop the plan.
+   - A possible safety, safeguarding or privacy risk found by the model checker (say, children told
+     to open a battery) gets one repair. If it's still there, the plan is **held for a person to
+     review** and doesn't reach the teacher. The checker may be wrong, so this sends the doubt to a
+     human rather than treating it as proven.
+   - Other model findings (a meaning slip, a mutation) get one repair; if they survive, the plan
+     still goes out and the finding goes to the owner. A checker's false alarm about grammar
+     shouldn't block a teacher.
+   - Flags never appear in the teacher's document.
 7. **The teacher stays the author.** Every plan is marked as an AI-assisted draft to read and edit.
 
 ## The wording rule
@@ -63,18 +74,26 @@ plugin/                              A Claude Code plugin: a Skill plus an MCP s
                                      check one outcome's wording, or every outcome in a finished plan
   skills/curriculum-locked-plan/     The planning workflow as a Skill. It must pass the wording check
                                      before it hands a plan back
-  data/curriculum.json               A tiny made-up curriculum used by the tests
+  data/curriculum.json               A tiny SYNTHETIC curriculum used by the tests (not NCCA material)
   data/error_pairs.json              Made-up Irish error examples, with severity tiers
 src/locked_planner/                  The same method as an API pipeline
 evals/
   run_wording_eval.py                With and without the lock: how often is the wording exactly right?
   run_eval.py                        Blind comparison of models: rubric, letter-coded drafts, cost, time
 tools/extract_ste_stage3.py          How the real sample was taken from the PDFs
-tests/                               76 offline tests; no API key needed
+tests/                               105 offline tests; no API key needed
 ```
 
 The tests use scripted model outputs, so they prove the plumbing, not the models. The evals are for
-the models.
+the models. `tests/test_adversarial.py` covers the failure modes rather than the happy path: a
+teacher asking for an outcome to be reworded, instructions hidden in the notes, a made-up outcome
+ID, one changed character in an official outcome, a missing curriculum file, an unsupported
+language, unreadable model output, a child's name in mutated Irish forms (le hAoife, le Shiobhán),
+trips stated as fact against trips suggested, conditional or negated, an unsafe activity that
+survives repair, and both Irish mutation systems after the article.
+
+The trip and name checks are heuristics, not complete detection. They show where such rules sit and
+how to test them; a real deployment would tell teachers not to enter names at all.
 
 ## The real curriculum sample
 
@@ -95,14 +114,17 @@ Source: *Science, Technology, Engineering and Mathematics (STEM) Education Speci
 and Special Schools* (2025), prepared by the National Council for Curriculum and Assessment (NCCA)
 for the Department of Education and Youth,
 [curriculumonline.ie](https://www.curriculumonline.ie/primary/curriculum-areas/updated-science-technology-engineering-and-mathematics-(stem)-education/).
-© NCCA. Reuse of this sample with attribution was confirmed with official sources. This project is not affiliated with or endorsed by
+© NCCA. Curriculum extracts are reproduced with attribution under the NCCA's
+[published reuse policy](https://ncca.ie/en/open-data-and-the-re-use-of-public-sector-information).
+The original source documents are linked above, and copyright in the curriculum wording remains with
+the NCCA. This project is not affiliated with or endorsed by
 the NCCA or the Department.
 
 ## Run it
 
 ```bash
 pip install -e ".[dev]"
-python -m pytest                                    # 76 tests, offline
+python -m pytest                                    # 105 tests, offline
 python evals/run_wording_eval.py --dry-run          # the with/without flow, scripted outputs
 python evals/run_eval.py --dry-run                  # the model comparison flow, scripted outputs
 ```
@@ -165,6 +187,10 @@ What I take from it:
 What this doesn't show: it's a small test (14 notes, one run per setting, 116 quotes), the outcomes
 are short and plans quote few of them, and longer documents quoting many outcomes weren't tested.
 
+Two of the Irish teacher notes (ga4 and ga7) were reworded after these runs, following an
+AI-assisted review: "sé fhearas" became "sé thacar trealaimh", and "an coicís seo" became "an
+choicís seo". The results above used the earlier wording.
+
 One thing I'm still looking at: the "no link" behaviour. Weather isn't in the Stage 3 STE outcomes.
 Sonnet linked nothing to either weather plan, which is what I want. Haiku linked one of its two (Nature
 of STEM, to the Irish weather diary). The Viking notes, which I'd meant as a "nothing fits" trap, got
@@ -194,7 +220,8 @@ What I take from it:
 
 - **Sonnet is the safer writer, Haiku the cheaper one.** Sonnet scored a little higher, left fewer
   Irish problems behind and lost fewer safety marks. Haiku costs about 40% as much. On these
-  numbers I'd write with Sonnet, but 14 plans and one run can't settle a gap this size.
+  results, I'd use Sonnet for this task, but the scores alone don't establish that it's the better
+  model.
 - **The Irish prose is the weak point for both.** Language accuracy was about 5 out of 5 in English
   and under 4 in Irish for both models. The lock makes the official wording exact; it does nothing
   for the sentences around it. That's why the Irish checker exists, and why a fluent teacher still
@@ -205,8 +232,8 @@ What I take from it:
   anyway: a fan beside water, spills, sun safety.
 
 What this doesn't show: it's a model judge, one run, 14 notes. The blind pack for human scorers is in
-the results folder; I haven't had fluent teachers score the Irish yet, and until they do, the Irish
-scores are the judge's opinion. Which letter is which model is kept back so the pack stays blind.
+the results folder. The Irish outputs in this particular evaluation haven't yet been scored by
+fluent Irish-speaking teachers, and until they are, the Irish scores are the judge's opinion. Which letter is which model is kept back so the pack stays blind.
 
 A mistake I caught on the way: the first run of this comparison used a rubric that still asked for
 "2 to 4 outcomes", a rule I'd dropped. The judge marked down good plans for linking one outcome. I
@@ -231,13 +258,15 @@ the same in every setup. Drafts are letter-coded, a model judge scores them agai
 are within a point and when the sample is small. A model judge is a first pass, not a verdict,
 especially in Irish. When I compared models for TeachersTech, Claude Sonnet 5.5 scored 26.9 out of 30
 and Google's Gemini 4 Argon 26.7. An external reviewer pointed out that a 0.2-point gap, without
-per-example scores, repeat runs and agreement between reviewers, isn't evidence of a real
+per-example scores, repeat runs and agreement between reviewers, doesn't establish a meaningful
 difference. That's why the report says so before you can quote it.
 
 ## How this was built
 
-I designed the method, the rules and the checks, decided what counts as a pass, and checked the
-Irish. Claude Code wrote most of the code.
+I designed the method, defined the rules and checks, and decided what counts as a pass. I reviewed
+the Irish with AI assistance and made the final call on every Irish string; a fluent teacher hasn't
+yet independently validated the Irish checker examples. I checked the NCCA sample against the printed
+pages myself. Claude Code wrote most of the code, under my direction.
 
 TeachersTech grew up the same way. It started in April 2025 as Tally forms, Make automations and
 OpenAI models, worked out in ChatGPT conversations. In July 2026 I moved my building to Claude and
@@ -251,5 +280,9 @@ See [ADAPTING.md](ADAPTING.md) for using another curriculum or language.
 
 ## Licence
 
-Code: Apache-2.0. The toy curriculum, error examples and teacher notes are made up for this demo.
-The NCCA sample is official text, credited above.
+| Material | Licence |
+|---|---|
+| Original project code | Apache-2.0 (see `LICENSE`) |
+| The synthetic curriculum, Irish error examples, teacher notes and eval results | Apache-2.0, as part of this project. All made up for this demo |
+| The NCCA curriculum extracts in `plugin/data/ncca-ste-stage3/` | The NCCA's reuse terms (attribution required; copyright stays with the NCCA). **Apache-2.0 does not apply to this text** |
+| Third-party dependencies | Their own licences |

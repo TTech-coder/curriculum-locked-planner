@@ -9,7 +9,9 @@
       "en": "Primary-STE-and-MATHS-Spec-ENG.pdf",
       "ga": "Primary-STE-and-MATHS-Spec-GA.pdf"
     },
-    "attribution": "© National Council for Curriculum and Assessment (NCCA). Reproduced with acknowledgement of the source."
+    "attribution": "© National Council for Curriculum and Assessment (NCCA). Source: curriculumonline.ie (URL above). Reproduced with attribution under the NCCA's published reuse policy.",
+    "publication": "2025",
+    "licence": "NCCA reuse policy: information on ncca.ie is licensed under CC BY 4.0 with attribution, excluding logos, images, photographs, video and third-party material (https://ncca.ie/en/open-data-and-the-re-use-of-public-sector-information). curriculumonline.ie asks that the source, URL and copyright status are acknowledged when material is issued to others. Copyright in the curriculum wording remains with the NCCA. The project's Apache-2.0 licence does not apply to this text."
   },
   "extraction": "Text taken by page position from the Stage 3 column (pdfplumber), line-end hyphens and slashes rejoined without a space, competency initials split off. Checks: 12 outcomes in each language, strands match row by row, competency initials pair row by row (AC=SG, AL=FG, CL=CT, C=C, DL=FD, M=M, W=S), page images compared by eye. The text layer is not trusted on its own: a person must check every statement against the printed page before verified_against_print is set to true.",
   "verified_against_print": true,
@@ -351,5 +353,6 @@
       }
     }
   ],
-  "verification": "Every English and Irish statement checked against the printed specification pages by Ciarán Donnelly, 12 December 2026: all match. See VERIFICATION.md."
+  "verification": "Every English and Irish statement checked against the printed specification pages by Ciarán Donnelly, 12 December 2026: all match. See VERIFICATION.md.",
+  "verified_on": "2026-12-12"
 }

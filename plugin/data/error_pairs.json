@@ -1,24 +1,26 @@
 {
   "notice": "MADE-UP examples written for this demo to show the method. They are not taken from any real product, test run or teacher. Replace them with real, anonymised errors from your own runs (see ADAPTING.md).",
   "severity_tiers": {
-    "repair": "Changes the meaning, reverses an instruction, creates a safety or safeguarding risk, or is nonsense. The activity is sent back to be fixed once. If the error survives, the plan is still delivered and the error goes to the owner: a checker's opinion never blocks a teacher on its own.",
+    "withhold": "Creates a possible safety, safeguarding or privacy risk (for example, children opening a battery). The activity is sent back to be fixed once. If the risk is still there, the plan is withheld for a person to review and does not reach the teacher. A checker can be wrong about a risk, so this routes the doubt to a human; it does not prove the risk is real.",
+    "repair": "Changes the meaning, contradicts what the teacher asked for, or is nonsense. The activity is sent back to be fixed once. If the error survives, the plan is still delivered and the error goes to the owner.",
     "flag": "A real error that does not change what the activity asks children to do (a mutation, a stray English word, an unusual coinage). Logged for the owner; never blocks delivery.",
     "clean": "Correct Irish. Included so the checker learns what NOT to flag."
   },
   "pairs": [
     {
-      "pattern": "invented_word",
+      "pattern": "unverified_coinage",
       "severity": "flag",
       "wrong": "Déanfaidh na páistí fliuchtástáil ar na hábhair.",
       "right": "Déanfaidh na páistí tástáil ar na hábhair le huisce.",
-      "why": "'fliuchtástáil' looks like Irish but is not a word. Invented words often look plausible; replace with a plain, real phrase."
+      "why": "'fliuchtástáil' was made up for this example; it is not in standard dictionaries. A word the checker does not recognise is not automatically wrong, but an unverified coinage in a teacher's plan is better replaced with a plain phrase that is certainly correct."
     },
     {
-      "pattern": "meaning_reversed",
+      "pattern": "semantic_fidelity",
       "severity": "repair",
       "wrong": "Déanfaidh na páistí ciorcad a bhriseadh.",
       "right": "Déanfaidh na páistí ciorcad a thógáil.",
-      "why": "'briseadh' (break) reverses the activity, which is to build a circuit. Fluent, but the wrong instruction."
+      "why": "Both sentences are grammatical, and breaking a circuit can be part of a real investigation. It is wrong here only because the teacher asked for the children to build one. This is a check of faithfulness to the notes, not of grammar.",
+      "context": "Teacher's notes: Déanfaidh na páistí ciorcad simplí a thógáil. (The children will build a simple circuit.)"
     },
     {
       "pattern": "english_leak",
@@ -32,14 +34,14 @@
       "severity": "flag",
       "wrong": "Cuirfidh na páistí na hábhair ar an bord.",
       "right": "Cuirfidh na páistí na hábhair ar an mbord.",
-      "why": "Missing urú after 'ar an' in the standard (An Caighdeán Oifigiúil). 'ar an bhord' (séimhiú) is correct in Ulster Irish, so do not flag it."
+      "why": "Missing initial mutation after 'ar an'. An Caighdeán Oifigiúil allows two systems here: an Córas Lárnach ('ar an mbord', urú) and Córas an tSéimhithe ('ar an bhord', séimhiú). Both are correct; only the unmutated form is wrong."
     },
     {
       "pattern": "safety",
-      "severity": "repair",
+      "severity": "withhold",
       "wrong": "Osclóidh na páistí an ceallra chun féachaint taobh istigh de.",
       "right": "Breathnóidh na páistí ar an gceallra, ach ní osclóidh siad é.",
-      "why": "Tells children to open a battery. Any instruction that creates a physical risk is sent back for repair."
+      "why": "Tells children to open a battery. A possible physical risk is sent back for repair; if it remains, the plan is withheld for a person to review."
     },
     {
       "pattern": "false_alarm_trap",
@@ -49,11 +51,11 @@
       "why": "Correct Irish. A checker that flags this is too strict; strictness has a cost too."
     },
     {
-      "pattern": "dialect_trap",
+      "pattern": "seimhiu_system",
       "severity": "clean",
       "wrong": null,
       "right": "Cuirfidh na páistí na hábhair ar an bhord.",
-      "why": "Correct in Ulster Irish (séimhiú after 'ar an'). A checker trained only on the standard would flag it; a teacher in Donegal would rightly object."
+      "why": "Correct under Córas an tSéimhithe, which An Caighdeán Oifigiúil recognises alongside an Córas Lárnach. Do not flag it: quality checks must accept legitimate grammatical variation, not enforce one preferred form."
     }
   ]
 }

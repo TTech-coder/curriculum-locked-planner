@@ -1,6 +1,6 @@
 {
-  "name": "Toy Science Curriculum, 3rd and 4th Class",
-  "notice": "FICTIONAL. Written for this demo. It is not the Primary Curriculum Framework or any official specification. Swap in your own verified source text (see ADAPTING.md).",
+  "name": "Toy Science Curriculum, 3rd and 4th Class (synthetic)",
+  "notice": "SYNTHETIC. Made up for this demo and used by the tests. It is not the Primary Curriculum Framework, not NCCA material and not any official specification. The real sample is in ncca-ste-stage3/.",
   "languages": [
     "en",
     "ga"

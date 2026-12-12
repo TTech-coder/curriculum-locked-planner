@@ -40,8 +40,9 @@ class QuotedPlan(BaseModel):
     activities: list[QuotedActivity]
 
 
+# withhold: possible safety, safeguarding or privacy risk; fixed once, else held for a person.
 # repair: sent back to be fixed once. flag: logged for the owner, never blocks.
-Severity = Literal["repair", "flag"]
+Severity = Literal["withhold", "repair", "flag"]
 
 
 class Finding(BaseModel):

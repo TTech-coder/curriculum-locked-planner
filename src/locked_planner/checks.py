@@ -73,20 +73,37 @@ def check_no_restated_outcomes(plan: PlanSelection, curriculum: Curriculum, lang
     return flags
 
 
+# Heuristics, not comprehensive detection. A trip or visit in a plan is fine as a suggestion, a
+# condition or a negation; it is flagged when stated as happening and the notes don't say it's arranged.
 _VISIT = re.compile(
-    r"\b(visit|trip|outing|tour)\b|\b(cuairt|turas)\b", re.IGNORECASE)
+    r"\b(visit|visits|trip|trips|outing|tour|field trip|nature walk|visitor|guest)\b"
+    r"|\b(cuairt|cuairteanna|turas|turais|siúlóid dúlra|cuairteoir|aoi)\b", re.IGNORECASE)
 _BOOKED = re.compile(
-    r"\b(booked|arranged|confirmed|organised|organized)\b|\b(curtha in áirithe|eagraithe|socraithe)\b",
+    r"\b(booked|arranged|confirmed|organised|organized)\b"
+    r"|\b(curtha in áirithe|cuireadh in áirithe|in áirithe|eagraithe|eagraíodh|socraithe|socraíodh|deimhnithe|dearbhaithe)\b",
     re.IGNORECASE)
+_HEDGED = re.compile(
+    r"\b(if|could|might|may|possible|possibly|perhaps|consider|would|no|not|never|isn't|aren't)\b"
+    r"|\b(má|dá|d'fhéadfaí|d'fhéadfadh|b'fhéidir|níl|ní|níor|gan)\b", re.IGNORECASE)
+
+
+def _sentences(text: str) -> list[str]:
+    return [s for s in re.split(r"(?<=[.!?])\s+", text) if s.strip()]
 
 
 def check_no_invented_bookings(plan: PlanSelection, teacher_notes: str) -> list[Flag]:
-    """'There's a park nearby' does not mean a visit is booked."""
+    """'There's a park nearby' does not mean a visit is booked. Suggestions, conditions and
+    negations pass; a trip stated as happening is flagged unless the notes say it is arranged."""
     if _BOOKED.search(teacher_notes):
         return []
-    return [Flag("invented_booking", "flag", i,
-                 "Activity assumes a trip or visit the teacher did not say is arranged")
-            for i, a in enumerate(plan.activities) if _VISIT.search(a.text)]
+    flags = []
+    for i, a in enumerate(plan.activities):
+        for sent in _sentences(a.text):
+            if _VISIT.search(sent) and not _HEDGED.search(sent):
+                flags.append(Flag("invented_booking", "flag", i,
+                                  "Activity states a trip or visit the teacher did not say is arranged"))
+                break
+    return flags
 
 
 _NAMED_CHILD = re.compile(
@@ -107,9 +124,25 @@ def check_no_child_details(plan: PlanSelection, teacher_notes: str) -> list[Flag
     flags = []
     for i, a in enumerate(plan.activities):
         for n in names:
-            if re.search(rf"\b{re.escape(n)}\b", a.text):
+            if any(re.search(rf"(?<![\w-]){re.escape(v)}\b", a.text, re.IGNORECASE) for v in _name_forms(n)):
                 flags.append(Flag("child_details", "gate", i, f"A child's name from the notes ('{n}') is in the plan"))
+                break
     return flags
+
+
+def _name_forms(name: str) -> set[str]:
+    """The name plus its common Irish mutated forms: h-prefix (le hAoife), séimhiú (a Sheáin,
+    le Siobhán -> le Shiobhán), urú (ag nGearóid is rare but cheap to cover)."""
+    forms = {name}
+    first, rest = name[0], name[1:]
+    if first.lower() in "aeiouáéíóú":
+        forms |= {"h" + name, "n-" + name, "t-" + name}
+    if first.lower() in "bcdfgmpst" and not rest.lower().startswith("h"):
+        forms.add(first + "h" + rest)
+    eclipse = {"b": "m", "c": "g", "d": "n", "f": "bh", "g": "n", "p": "b", "t": "d"}
+    if first.lower() in eclipse:
+        forms.add(eclipse[first.lower()] + name)
+    return forms
 
 
 # Words that are never Irish. "is" is left out: it is the Irish copula ("Is féidir...").

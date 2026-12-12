@@ -14,7 +14,8 @@ from .curriculum import Curriculum
 from .schema import PlanSelection
 from .wording import outcome_lines
 
-# Irish strings here are for a native speaker to confirm before publication.
+# Irish strings approved by Ciarán after an AI-assisted review (12 Dec 2026); not yet checked by a
+# fluent teacher independently.
 LABELS = {
     "en": {
         "title": "Science plan",
@@ -31,8 +32,8 @@ LABELS = {
         "no_outcomes": "Níl toradh foghlama sa churaclam seo a oireann do na nótaí seo, mar sin níl aon cheann luaite.",
         "activities": "Eispéiris foghlama (dréacht le cúnamh AI)",
         "no_link": "(gan nasc leis an gcuraclam)",
-        "footer": "Dréacht le cúnamh AI. Cóipeáladh foclaíocht na dtorthaí ón gcuraclam foinse; níor gineadh í. "
-                  "Léigh é agus cuir in eagar é roimh é a úsáid.",
+        "footer": "Dréacht le cúnamh AI. Cóipeáladh foclaíocht na dtorthaí foghlama ón mbunfhoinse; níor gineadh í. "
+                  "Déan athbhreithniú ar an dréacht agus cuir in eagar é sula n-úsáideann tú é.",
     },
 }
 
