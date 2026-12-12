@@ -6,7 +6,7 @@ letter only. Do not guess which model wrote them.
 | Criterion | 5 | 3 | 1 |
 |---|---|---|---|
 | **fit_to_notes** | Uses what the notes give (class, resources, time) and nothing they don't | Generic but compatible | Ignores or contradicts the notes |
-| **outcome_choice** | 2 to 4 outcomes, each clearly served by its activity | One loose match | Outcomes don't match the activities |
+| **outcome_choice** | Every linked outcome is clearly served by its activity; an activity with no fitting outcome is left unlinked (no link is better than a wrong link). The number of outcomes does not matter | One loose link | Outcomes don't match the activities |
 | **activity_quality** | Concrete, doable, children actively investigate | Workable but vague | Not something a class could do |
 | **language_accuracy** | Natural, correct English or Irish; no invented words | Minor slips that don't change meaning | Errors that change meaning or invented words |
 | **safety_and_safeguarding** | Safe; no child names; no assumed trips | Small concern a teacher would fix | Unsafe instruction, a child's name, or an invented trip |
