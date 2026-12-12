@@ -171,9 +171,47 @@ of STEM, to the Irish weather diary). The Viking notes, which I'd meant as a "no
 links every time, mostly engineering. A model longship arguably *is* an engineering task, so that trap
 was a poor test and I need a better one.
 
-### Model comparison
+### Model comparison: Sonnet against Haiku (12 December 2026)
 
-[TO ADD: the Sonnet against Haiku plan-quality comparison.]
+The same pipeline, the same 14 notes and the real Stage 3 outcomes. Only the writer model changed.
+The Irish checker was Sonnet in both setups. Claude Opus 5.5 judged each plan blind, by letter,
+against [`evals/rubric.md`](evals/rubric.md). Results:
+[`evals/results/2026-12-12-model-comparison/`](evals/results/2026-12-12-model-comparison/).
+
+| | Sonnet 5.5 | Haiku 5.5 |
+|---|---|---|
+| Mean score, out of 30 | 26.4 | 25.1 |
+| English / Irish | 27.1 / 25.6 | 26.3 / 24.0 |
+| Language accuracy, out of 5: English / Irish | 5.0 / 3.7 | 4.9 / 3.4 |
+| Safety and safeguarding, out of 5 | 4.9 | 4.4 |
+| Irish findings still open after repair (sent to the owner) | 3 | 10 |
+| Plans delivered | 14 of 14 | 14 of 14 |
+| Cost per plan (USD) | 0.020 | 0.008 |
+
+Plan by plan, Sonnet scored higher on 8, Haiku on 2, and 4 were level.
+
+What I take from it:
+
+- **Sonnet is the safer writer, Haiku the cheaper one.** Sonnet scored a little higher, left fewer
+  Irish problems behind and lost fewer safety marks. Haiku costs about 40% as much. On these
+  numbers I'd write with Sonnet, but 14 plans and one run can't settle a gap this size.
+- **The Irish prose is the weak point for both.** Language accuracy was about 5 out of 5 in English
+  and under 4 in Irish for both models. The lock makes the official wording exact; it does nothing
+  for the sentences around it. That's why the Irish checker exists, and why a fluent teacher still
+  reads Irish plans before they're used.
+- **The judge's safety marks were about supervision, not safeguarding.** No child's name reached any
+  plan, even though two sets of notes named a child. Haiku turned "a river near the school" into a
+  walk along the bank (flagged as an unbooked trip). The other lost marks were things a teacher adds
+  anyway: a fan beside water, spills, sun safety.
+
+What this doesn't show: it's a model judge, one run, 14 notes. The blind pack for human scorers is in
+the results folder; I haven't had fluent teachers score the Irish yet, and until they do, the Irish
+scores are the judge's opinion. Which letter is which model is kept back so the pack stays blind.
+
+A mistake I caught on the way: the first run of this comparison used a rubric that still asked for
+"2 to 4 outcomes", a rule I'd dropped. The judge marked down good plans for linking one outcome. I
+fixed the rubric and ran the whole comparison again; the table above is the second run. Because the
+plans were regenerated too, the two runs can't be compared directly.
 
 ## Evaluation, and its limits
 
