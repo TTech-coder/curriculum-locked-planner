@@ -1,0 +1,34 @@
+[
+  {
+    "input": "en8",
+    "language": "en",
+    "model": "sonnet",
+    "condition": "locked",
+    "status": "delivered",
+    "quotes": []
+  },
+  {
+    "input": "en8",
+    "language": "en",
+    "model": "haiku",
+    "condition": "locked",
+    "status": "delivered",
+    "quotes": []
+  },
+  {
+    "input": "ga8",
+    "language": "ga",
+    "model": "sonnet",
+    "condition": "locked",
+    "status": "delivered",
+    "quotes": []
+  },
+  {
+    "input": "ga8",
+    "language": "ga",
+    "model": "haiku",
+    "condition": "locked",
+    "status": "delivered",
+    "quotes": []
+  }
+]
